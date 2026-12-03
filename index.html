@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <script>/* v152: no more hard refresh. GitHub Pages serves every file with a 10-minute browser cache and can't set headers, so: each release has a BUILD number, every rig/ and tex/ download carries ?v=BUILD (a new release can't reuse old models), and at start and whenever the tab comes back the page checks version.json (never cached); if a newer release is out it reloads itself (at start) or offers a reload (mid-game) */
-const BUILD='166'; const UI_PREVIEW=false;
+const BUILD='171'; const UI_PREVIEW=false;
 (function w(){if(window.THREE&&THREE.DefaultLoadingManager)THREE.DefaultLoadingManager.setURLModifier(u=>/^(rig|tex)\//.test(u)&&!/[?]v=/.test(u)?u+'?v='+BUILD:u);else setTimeout(w,30)})();
 function verCheck(boot){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;if(boot||!(window.V3&&V3.on)){location.replace(location.pathname+'?v='+j.v+location.hash);return}if(typeof toast==='function')toast('A new version of the village is out: reload the page to get it')}).catch(()=>{})}
 verCheck(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck(false)});
@@ -283,8 +283,8 @@ body.photoCapture158>:not(#c):not(#vil){visibility:hidden!important}body.photoCa
 /* One visible name field serves the existing lobby and local tree. */
 #lob:has(#visitIntro158:not([hidden])) .lbMe #lbIn{display:none}
 /* Transient tips sit below the title and meters instead of covering them. */
-#vMsg{top:184px;max-width:min(540px,calc(100% - 32px));white-space:normal;text-align:center;border-radius:16px;background:rgba(20,35,43,.94);line-height:1.45}
-@media(max-width:700px){#vMsg{top:270px;max-width:calc(100% - 40px);width:max-content}}
+#vMsg{top:94px;max-width:min(540px,calc(100% - 32px));white-space:normal;text-align:center;border-radius:16px;background:rgba(20,35,43,.94);line-height:1.45}
+@media(max-width:700px){#vMsg{top:180px;max-width:calc(100% - 40px);width:max-content}}
 /* The two introduction cards share the same palette. */
 #lob .lbC{background:linear-gradient(145deg,#193a32,#17232b);border:1px solid #d9b45a66;box-shadow:0 24px 100px #0009;border-radius:24px;color:#f8f2e7}
 #lob .lbH h3{font:26px Georgia,serif}#lob h4{color:#e3c782}#lob .lbCp{border-color:#d9b45a66;color:#f3dfa8}#lob .pill.gold{background:#dec27b;color:#162820}
@@ -301,6 +301,17 @@ body.photoCapture158>:not(#c):not(#vil){visibility:hidden!important}body.photoCa
 #townExit160 h2{margin:0 0 8px;font:700 26px Georgia,serif}#townExit160 p{margin:0 0 22px}
 #townExit160 form{display:flex;flex-wrap:wrap;gap:12px}#townExit160 button{min-height:44px;padding:10px 16px;border:1px solid #fff5;border-radius:12px;background:#ffffff16;color:#fff4d8;font:600 15px system-ui;cursor:pointer}
 #townExit160 button[value=leave]{background:#e8c776;color:#24342d;border-color:#e8c776}#townExit160 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Keep the persistent hand-holding control clear of the area title. */
+#mpHold{top:auto;bottom:22px;max-width:calc(100vw - 24px);width:max-content;box-sizing:border-box;flex-wrap:wrap;justify-content:center}
+@media(max-width:700px){#mpHold{bottom:160px}}
+
+#dateStop{position:fixed;right:16px;bottom:24px;z-index:35;width:292px;max-width:calc(100vw - 24px);color:#f7ecd5;font:14px/1.45 system-ui}
+#dateStop[hidden],#dateCountdown[hidden]{display:none!important}
+#dateStop summary{list-style:none;padding:12px 16px;border:1px solid #c8b48766;border-radius:20px;background:#19352fec;cursor:pointer;box-shadow:0 6px 24px #0005;font-weight:650}#dateStop summary:after{content:' ▾'}#dateStop summary span{font-size:11px;color:#dfd3b9;margin-left:10px;font-weight:400}
+.dateBody{margin-top:7px;padding:14px;border:1px solid #c8b48755;border-radius:18px;background:#162d28f5;max-height:55dvh;overflow-y:auto;box-shadow:0 8px 30px #0007}.dateBody p{margin:0 0 10px;color:#dfd3b9}.dateBody label{display:block;font-size:12px;margin:12px 0 5px}.dateBody button,.dateBody select,#dateInvite button{font:600 13px system-ui;min-height:44px;padding:10px;border:1px solid #c8b48755;border-radius:10px;background:#29483e;color:#fff4dc;cursor:pointer}.dateBody button:disabled{opacity:.5;cursor:default}.dateSeats,.dateActions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.dateBody select{width:100%;margin-bottom:7px}.dateBody>[data-date="invite"]{width:100%;background:#c9ae76;color:#172e28}.dateActions{margin-top:12px}.dateBody small{display:block;font-size:11px;color:#d4cbb8;margin-top:12px}
+#dateInvite{max-width:min(360px,calc(100vw - 40px));box-sizing:border-box;padding:24px;border:1px solid #c8b487;border-radius:20px;background:#18392f;color:#fff2d6;font:16px/1.5 system-ui}#dateInvite::backdrop{background:#03110d99}#dateInvite h2{margin:0;font:26px Georgia}#dateInvite div{display:flex;gap:10px;flex-wrap:wrap}#dateInvite button{flex:1;font-size:14px}#dateCountdown{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);z-index:70;border:1px solid #e4d3a8;border-radius:16px;padding:20px;background:#152d27ed;color:#fff2d6;font:600 20px system-ui;width:max-content;max-width:90vw;cursor:pointer}
+@media(max-width:700px){#dateStop{bottom:165px;right:12px;width:272px}.dateBody{max-height:38dvh}body.atDateStop #progress158{display:none}body.atDateStop #vAct{max-width:55vw}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="title">Lakeside living room · Lake Oswego</div>
@@ -1266,7 +1277,7 @@ function frame(now,still){if(window.VILON&&!still){requestAnimationFrame(frame);
 showTab(curTab);addEventListener('resize',layout);layout();
 /* ---------- keep the decorations across reloads ---------- */
 const SKEY='lakeTreeSave1';
-function store(v){try{localStorage.setItem(SKEY,v)}catch(_){}try{window.name='lakeTree:'+v}catch(_){}}
+function store(v){let ok=true;try{localStorage.setItem(SKEY,v)}catch(_){ok=false}try{window.name='lakeTree:'+v}catch(_){}return ok}
 function loadSave(){let v=null;try{v=localStorage.getItem(SKEY)}catch(_){}if(!v&&typeof window.name==='string'&&window.name.startsWith('lakeTree:'))v=window.name.slice(9);
   try{const d=v&&JSON.parse(v);return d&&Array.isArray(d.items)?d:null}catch(_){return null}}
 const saved=loadSave();
@@ -1297,7 +1308,7 @@ document.getElementById('nmS').onclick=nmSave;nmIn.addEventListener('keydown',e=
 document.getElementById('nmX').onclick=closeNm;document.getElementById('me').onclick=()=>openNm();
 nm.addEventListener('pointerdown',e=>{if(e.target===nm)closeNm()});addEventListener('keydown',e=>{if(e.key==='Escape'&&nm.classList.contains('show'))closeNm()});
 showWho();if(!who&&!nmAsked)setTimeout(()=>{if(!nm.classList.contains('show'))openNm(true)},900);
-function saveNow(){if(drag)return;const v=JSON.stringify({v:4,items,dim,wx:WX,who,nmAsked,prog});if(v!==lastSave){lastSave=v;store(v)}}
+function saveNow(){if(drag||window.lakeTreeRestoring)return;const v=JSON.stringify({v:4,items,dim,wx:WX,who,nmAsked,prog});if(v!==lastSave){if(!store(v))return false;lastSave=v}return true}
 setInterval(saveNow,700);addEventListener('pagehide',saveNow);
 try{const h=JSON.parse(sessionStorage.getItem('lakeTreeHist')||'[]');if(Array.isArray(h))hist=h.filter(x=>typeof x==='string');const f=JSON.parse(sessionStorage.getItem('lakeTreeFut')||'[]');if(Array.isArray(f))fut=f.filter(x=>typeof x==='string')}catch(_){}undoState();
 function saveHist(){try{sessionStorage.setItem('lakeTreeHist',JSON.stringify(hist));sessionStorage.setItem('lakeTreeFut',JSON.stringify(fut))}catch(_){}}setInterval(saveHist,1500);addEventListener('pagehide',saveHist);document.addEventListener('visibilitychange',saveNow);
@@ -4463,7 +4474,7 @@ function mpFrame(dt,T){if(!S3)return;S3.cam.updateMatrixWorld();const S=S3,now=p
 function mpMap(q,U,V,sc){for(const p of MP.peers.values()){if((p.pl!=='town'&&p.pl!=='boat')||p.wx==null)continue;const u=U(p.wz),v=V(p.wx);q.fillStyle=p.c;q.strokeStyle='#fff';q.lineWidth=2;q.beginPath();q.arc(u,v,6.5,0,7);q.fill();q.stroke();q.font='700 12px system-ui,sans-serif';q.textAlign='center';q.lineWidth=3;q.strokeStyle='rgba(10,20,35,.8)';q.strokeText(p.n,u,v-11);q.fillStyle='#fff';q.fillText(p.n,u,v-11)}}
 /* chat */
 function mpEl(){let el=document.getElementById('mpChat');if(el)return el;el=document.createElement('div');el.id='mpChat';
-  el.innerHTML='<div class="mpLog" aria-live="polite"></div><div class="mpIn"><input maxlength="280" placeholder="Say something to your lobby…" enterkeyhint="send" aria-label="Chat message"><button type="button" class="mpSend">Send</button></div><div class="mpBar"><button type="button" class="mpBtn" title="Chat (C)">💬<span class="mpK">C</span></button><button type="button" class="mpBtn mpEB" title="Emotes (G)">🙂<span class="mpK">G</span></button></div>';
+  el.innerHTML='<div class="mpLog" aria-live="polite"></div><div class="mpIn"><input maxlength="280" placeholder="Say something to your lobby…" enterkeyhint="send" aria-label="Chat message"><button type="button" class="mpSend">Send</button></div><div class="mpBar"><button type="button" class="mpBtn" title="Chat (C)">💬<span class="mpK">C</span></button><button type="button" class="mpBtn mpEB" title="Poses & emotes (G)">🙂 Poses<span class="mpK">G</span></button></div>';
   document.body.appendChild(el);const i=el.querySelector('input');
   for(const ev of['keydown','keyup','keypress'])i.addEventListener(ev,e=>{e.stopPropagation();if(ev!=='keydown')return;if(e.key==='Enter'){e.preventDefault();mpPost(i.value);i.value='';mpChat(false)}else if(e.key==='Escape'){e.preventDefault();mpChat(false)}});
   el.querySelector('.mpSend').onclick=()=>{mpPost(i.value);i.value='';i.focus()};el.querySelector('.mpBtn').onclick=e=>{e.stopPropagation();mpChat(!MP.open)};el.querySelector('.mpEB').onclick=e=>{e.stopPropagation();mpEmoBar()};
@@ -4513,7 +4524,7 @@ MP_EMO.hug={e:'🤗',t:'hugs',d:3800};MP_EMO.kiss={e:'❤️',t:'kisses',d:3600}
 const yawTo=(fx,fz,tx,tz)=>Math.atan2(-(tx-fx),-(tz-fz));
 function mpSame(q){if(!q||q.wx==null)return false;if(V3.boat)return q.pl==='boat';return q.pl==='town'&&(q.hs||null)===(V3.inH?(HS.owner||LB.id):null)}
 function mpUnsit(){if(V3.pose)hsStand();if(V3.boat&&V3.seat&&TOUR.B){const t=V3.seat,sp=t.stand||[t.x,t.sd*2.0,0];V3.seat=null;V3.bl.x=sp[0];V3.bl.z=sp[1];V3.lv=sp[2];const w=tourW(sp[0],sp[1]);V3.pos.x=w[0];V3.pos.z=w[1];V3.floor=sp[2]?TOUR.B.UY:1.3}}
-function mpNear(){const P=V3.pos;if(!V3.on||!P||V3.mode!=='walk')return null;let best=null,bd=1e9;for(const q of MP.peers.values()){if(!mpSame(q)||!(q.av&&q.av.g.visible))continue;const d=Math.hypot(q.wx-P.x,q.wz-P.z);if(d>3.5)continue;const a=Math.abs(((yawTo(P.x,P.z,q.wx,q.wz)-V3.yaw+Math.PI*3)%(Math.PI*2))-Math.PI),sc=d+a*.8;if(sc<bd){bd=sc;best=q}}return best}
+function mpNear(){const P=V3.pos;if(!V3.on||!P||V3.mode!=='walk')return null;let best=null,bd=1e9;for(const q of MP.peers.values()){if(!mpSame(q)||!(q.av&&(q.av.g.visible||q.rg?.visible)))continue;const d=Math.hypot(q.wx-P.x,q.wz-P.z);if(d>3.5)continue;const a=Math.abs(((yawTo(P.x,P.z,q.wx,q.wz)-V3.yaw+Math.PI*3)%(Math.PI*2))-Math.PI),sc=d+a*.8;if(sc<bd){bd=sc;best=q}}return best}
 function mpAsk(k){if(!MP_PK[k])return;if(!LB.on){lbShow('pick');return}mpEmoBar(false);
   if(MP.my){if(MP.my.k==='lead'||MP.my.k==='follow'){mpLetGo(true);return}return}
   const q=mpNear();if(!q){v3Msg('Walk up to someone in your lobby first (within 3 m)',2600);return}mpUnsit();
@@ -8094,7 +8105,7 @@ const AU_URL=LB.url.replace(/\/rest\/v1\/players$/,'');
 function auStore(){try{AU.s?localStorage.setItem('lakeTreeAuth',JSON.stringify(AU.s)):localStorage.removeItem('lakeTreeAuth')}catch(_){}}
 function auEmail(v){v=String(v||'').trim().toLowerCase();return v.includes('@')?v:v.replace(/[^a-z0-9._-]/g,'')+AU.dom}
 function auShown(){const e=AU.s&&AU.s.user&&AU.s.user.email||'';return e.endsWith(AU.dom)?e.slice(0,-AU.dom.length):e}
-async function auCall(path,body){const r=await fetch(AU_URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:LB.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+async function auCall(path,body,tok){const r=await fetch(AU_URL+'/auth/v1/'+path,{method:tok?'PUT':'POST',headers:{apikey:LB.key,'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:JSON.stringify(body)});
   let j=null;try{j=await r.json()}catch(_){}if(!r.ok){const m=(j&&(j.msg||j.error_description||j.message))||'Something went wrong';throw new Error(/Database error saving/.test(m)?'That invite code isn’t valid (or was already used)':/Invalid login/.test(m)?'Wrong email/username or password':/already registered/.test(m)?'That email/username is taken · sign in instead':m)}return j}
 function auSet(j){AU.s={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,user:{id:j.user.id,email:j.user.email}};auStore()}
 async function auRefresh(){if(!AU.s)return false;try{auSet(await auCall('token?grant_type=refresh_token',{refresh_token:AU.s.refresh_token}));return true}catch(e){if(navigator.onLine){AU.s=null;auStore()}return false}}
@@ -8104,34 +8115,74 @@ async function auRefresh(){if(!AU.s)return false;try{auSet(await auCall('token?g
 {const _b=lbBeat,_f=lbFetch;lbBeat=async function(){if(!AU.s)return false;return _b.apply(this,arguments)};lbFetch=async function(){if(!AU.s){LB.ft=Date.now();return}return _f.apply(this,arguments)}}
 /* the wallet waits for the login, so a new device never opens a second, empty wallet */
 {const _o=ecOpen;ecOpen=function(){if(!AU.ready)return;return _o.apply(this,arguments)}}
-function auLocal(){const o={};for(const k of AU.keys){try{const v=localStorage.getItem(k);if(v!=null)o[k]=v}catch(_){}}return o}
-async function auUpload(keep){if(!AU.ready||!AU.s)return;const o=auLocal(),t=JSON.stringify(o);if(t===AU.up)return;AU.up=t;
-  try{await fetch(LB.url.replace(/players$/,'rpc/game_save'),{method:'POST',headers:lbH(1),body:JSON.stringify({p_save:o}),keepalive:!!keep})}catch(_){AU.up=''}}
-async function auBoot(){if(!AU.s)return auGate();
+function auLocal(){const o={};AU.readError=false;for(const k of AU.keys){try{const v=localStorage.getItem(k);if(v!=null)o[k]=v}catch(_){AU.readError=true}}return o}
+/* v167: only an acknowledged server save is clean; pending backups belong to one login. */
+function auSig(o){return JSON.stringify(AU.keys.map(k=>o[k]??null))}
+function auBackupKey(){return 'lakeTreeBackup:'+AU.s.user.id}
+function auBackupRead(){try{const b=JSON.parse(localStorage.getItem(auBackupKey())||'null');
+  if(b&&b.save&&typeof b.save==='object'&&!Array.isArray(b.save)&&AU.keys.every(k=>b.save[k]==null||typeof b.save[k]==='string')){
+    const current=auLocal();if(localStorage.getItem('lakeTreeSaveOwner')===AU.s.user.id&&auSig(current)!==auSig(b.save))return {save:current,pending:true};return b}}catch(_){}return null}
+function auBackupWrite(save,pending,previous){try{const key=auBackupKey();if(previous===undefined){try{previous=JSON.parse(localStorage.getItem(key)||'null')?.previous}catch(_){}}
+  const v=JSON.stringify({save,pending,...(previous?{previous}:{})});if(localStorage.getItem(key)!==v)localStorage.setItem(key,v);AU.disk=true;return true}catch(_){AU.disk=false;return false}}
+function auRemember(){if(!AU.ready||!AU.s)return null;if(saveNow()===false){AU.disk=false;return null}const o=auLocal();if(AU.readError){AU.disk=false;return null}auBackupWrite(o,auSig(o)!==AU.up);try{localStorage.setItem('lakeTreeSaveOwner',AU.s.user.id)}catch(_){}return o}
+function auSaveUI(){const row=document.querySelector('#lob .auRow');if(!row||!AU.s)return;
+  let box=row.querySelector('.auSave');if(!box){box=document.createElement('div');box.className='auSave';box.innerHTML='<p class="lbS" role="status" aria-live="polite"></p><button type="button" class="pill">Retry cloud save</button>';row.appendChild(box);box.querySelector('button').onclick=()=>auUpload()}
+  const pending=auSig(auLocal())!==AU.up;
+  const text=AU.readError||AU.disk===false?'Progress could not be backed up on this device. Keep this page open.':AU.saving?'Saving progress…':!pending?'Saved to cloud.':AU.failed?'Saved on this device · cloud save needs retry.':'Saved on this device · cloud save pending.';
+  const p=box.querySelector('p');if(p.textContent!==text)p.textContent=text;const b=box.querySelector('button');b.hidden=!pending;b.disabled=!!AU.saving}
+function auSaveWarn(){if(!AU.warned){AU.warned=true;ecNote(AU.disk===false?'Progress could not be saved to this device or the cloud. Keep this page open and reconnect.':'Progress is saved on this device. Cloud save failed; it will retry when connected.',6500)}}
+async function auUpload(keep){if(!AU.ready||!AU.s)return false;if(AU.saving)return AU.saving;
+  const o=auRemember();if(!o){auSaveWarn();auSaveUI();return false}const t=auSig(o),user=AU.s.user.id;if(t===AU.up){auSaveUI();return true}
+  const control=new AbortController(),timeout=setTimeout(()=>control.abort(),15000);
+  AU.saving=(async()=>{try{const r=await fetch(LB.url.replace(/players$/,'rpc/game_save'),{method:'POST',headers:lbH(1),body:JSON.stringify({p_save:o}),keepalive:!!keep,signal:control.signal});
+    if(!r.ok||await r.json()!==true)throw new Error('Save not acknowledged');
+    if(AU.s?.user.id!==user)return false;AU.up=t;AU.failed=false;AU.warned=false;
+    const current=auLocal();auBackupWrite(current,auSig(current)!==t);if(auSig(current)===t)try{sessionStorage.removeItem('auKeepLocal')}catch(_){}return auSig(current)===t;
+  }catch(_){if(AU.s?.user.id===user){AU.failed=true;auSaveWarn()}return false}
+  })();auSaveUI();try{return await AU.saving}finally{clearTimeout(timeout);AU.saving=null;auSaveUI()}}
+function auChooseBackup(){return new Promise(resolve=>{const d=document.createElement('dialog');d.id='auRestore';d.setAttribute('aria-labelledby','auRestoreTitle');d.style.cssText='box-sizing:border-box;width:min(420px,calc(100vw - 28px));padding:24px;border:1px solid #c4a86d;border-radius:18px;background:#183c32;color:#fff2d6;font:16px/1.5 system-ui';
+  d.innerHTML='<h2 id="auRestoreTitle">Choose your saved progress</h2><p>This device has progress that was not confirmed by the cloud. The cloud has a different save. Choose which one to continue with.</p>';
+  const done=v=>{d.close();d.remove();resolve(v)};for(const [text,value]of[["Keep this device’s progress",'local'],['Use cloud progress','cloud'],['Cancel sign-in',null]]){const b=document.createElement('button');b.textContent=text;b.style.cssText='display:block;width:100%;margin-top:12px;padding:12px;border:1px solid #c4a86d;border-radius:10px;background:#233b33;color:inherit;font:inherit';b.onclick=()=>done(value);d.appendChild(b)}
+  d.oncancel=e=>{e.preventDefault();done(null)};document.body.appendChild(d);d.showModal()})}
+async function auBoot(){if(!AU.s)return auGate();const user=AU.s.user.id;
   if(Date.now()>AU.s.exp-120e3&&!(await auRefresh()))return auGate();
   let me;try{me=await ecRpc('game_me',{})}catch(e){if(e.code==='PGRST301'||/JWT/.test(e.message)){if(await auRefresh())return auBoot();return auGate()}setTimeout(auBoot,15e3);return}
+  if(AU.s?.user.id!==user)return;
   if(!me){AU.s=null;auStore();return auGate('This login has no player yet · ask for a new invite')}
+  if(me.user!==user)return auGate('Your login changed. Sign in again to load the right progress.');
   AU.me=me;const sv=me.save||{},has=Object.keys(sv).length>0;
-  /* a saved game on the server wins over this device; load it once and restart */
-  if(has){let diff=false;for(const k of AU.keys){let v=null;try{v=localStorage.getItem(k)}catch(_){}if(sv[k]!=null&&sv[k]!==v)diff=true}
-    if(diff&&sessionStorage.getItem('auLoaded')!==me.user){for(const k of AU.keys)try{sv[k]!=null?localStorage.setItem(k,sv[k]):localStorage.removeItem(k)}catch(_){}
-      try{window.name='';sessionStorage.setItem('auLoaded',me.user)}catch(_){}location.reload();return}
-    AU.up=JSON.stringify(auLocal())}
+  const backup=auBackupRead();let local=false;
+  if(backup?.pending&&auSig(backup.save)!==auSig(sv)){
+    const keeping=sessionStorage.getItem('auKeepLocal')===me.user;const choice=keeping?'local':await auChooseBackup();
+    if(!choice){auGate('Your device backup is safe. Sign in when you are ready to choose your progress.');return}
+    if(!keeping)sessionStorage.removeItem('auLoaded');
+    local=choice==='local';if(local)sessionStorage.setItem('auKeepLocal',me.user);else{sessionStorage.removeItem('auKeepLocal');auBackupWrite(backup.save,false)}}
+  const selected=local?backup.save:sv,marker=me.user+':'+auSig(selected);
+  if(local||has){const diff=AU.keys.some(k=>(selected[k]??null)!==(auLocal()[k]??null));
+    if(diff&&sessionStorage.getItem('auLoaded')!==marker){
+      if(!local&&!auBackupWrite(selected,false,backup?.pending?backup.save:auLocal())){auGate('This device could not back up your progress. Free some storage, then try again.');return}
+      try{window.lakeTreeRestoring=true;if(!local)localStorage.removeItem('lakeTreeSaveOwner');for(const k of AU.keys)selected[k]!=null?localStorage.setItem(k,selected[k]):localStorage.removeItem(k);window.name='';sessionStorage.setItem('auLoaded',marker)}
+      catch(_){window.lakeTreeRestoring=false;auGate('This device could not load your saved progress. Free some storage, then try again.');return}location.reload();return}}
+  AU.up=auSig(sv);
   if(me.age==='adult'){
     if(me.acct&&me.acct!==EC.acct){EC.acct=me.acct;EC.tok=EC.tok||ecTok();ecSave()}
     if(!me.acct&&EC.acct&&EC.tok){try{AU.me=await ecRpc('game_link',{p_acct:EC.acct,p_token:EC.tok})}catch(e){console.warn('link',e.message);if(/another login/.test(e.message)){EC.acct=null;EC.tok=ecTok();ecSave()}}}}
   AU.ready=true;auGate(false);
   /* a new player starts with their login name, not the game's old default */
   if(!who||who==='Maria'&&!/^maria\b/i.test(auShown())){const n=auShown().split(/[@._\-]/)[0]||'';if(n){who=n.charAt(0).toUpperCase()+n.slice(1,24);showWho();saveNow()}}
-  if(!has)auUpload();
+  auRemember();auSaveUI();if(auSig(auLocal())!==AU.up)auUpload();
   if(!AU.me.acct&&me.age==='adult'){/* a brand-new player: link the wallet as soon as it exists */
     const k=setInterval(async()=>{if(!EC.acct||!EC.ok)return;clearInterval(k);try{AU.me=await ecRpc('game_link',{p_acct:EC.acct,p_token:EC.tok})}catch(e){console.warn('link',e.message)}},2000)}}
 setInterval(()=>{if(AU.s&&Date.now()>AU.s.exp-300e3)auRefresh()},60e3);
+setInterval(()=>{if(AU.ready&&AU.s){auRemember();auSaveUI()}},1000);
 setInterval(()=>{if(!document.hidden)auUpload()},30e3);
+addEventListener('online',()=>auUpload());
 addEventListener('pagehide',()=>auUpload(true));
-async function auOut(){await auUpload();try{await fetch(AU_URL+'/auth/v1/logout',{method:'POST',headers:lbH()})}catch(_){}
-  AU.s=null;auStore();for(const k of AU.keys.concat(['lakeTreeEcon','lakeTreeStarter']))try{localStorage.removeItem(k)}catch(_){}
-  try{window.name='';sessionStorage.removeItem('auLoaded')}catch(_){}location.reload()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)auUpload(true)});
+async function auOut(){saveNow();if(!await auUpload()){ecNote('Cloud save is not confirmed. You are still signed in; reconnect and try signing out again.',6500);return false}const current=auRemember();if(!current||auSig(current)!==AU.up)return false;
+  const backupKey=auBackupKey();window.lakeTreeRestoring=true;try{fetch(AU_URL+'/auth/v1/logout',{method:'POST',headers:lbH(),keepalive:true}).catch(()=>{})}catch(_){}
+  AU.s=null;AU.ready=false;auStore();for(const k of AU.keys.concat(['lakeTreeEcon','lakeTreeStarter','lakeTreeSaveOwner',backupKey]))try{localStorage.removeItem(k)}catch(_){}
+  try{window.name='';sessionStorage.removeItem('auLoaded');sessionStorage.removeItem('auKeepLocal')}catch(_){}location.reload()}
 /* the sign-in card */
 function auGate(msg){let d=document.getElementById('au');if(msg===false){if(d)d.remove();return}
   if(!d){d=document.createElement('div');d.id='au';document.body.appendChild(d)}
@@ -8141,12 +8192,26 @@ function auGate(msg){let d=document.getElementById('au');if(msg===false){if(d)d.
     '<label>Email or username<input name="em" required autocomplete="username" autocapitalize="off" spellcheck="false"></label>'+
     '<label>Password<input name="pw" type="password" required minlength="'+(join?8:6)+'" autocomplete="'+(join?'new-password':'current-password')+'"></label>'+
     '<p class="auE" role="alert">'+(msg?lbEsc(msg):'')+'</p><button class="pill gold">'+(join?'Join':'Sign in')+'</button>'+
-    '<p class="auS"><a href="#" class="auSw">'+(join?'I already have a login · sign in':'I have an invite code · join')+'</a></p></form>';
+    '<p class="auS"><a href="#" class="auSw">'+(join?'I already have a login · sign in':'I have an invite code · join')+'</a>'+(join?'':' · <a href="#" class="auFg">Forgot password?</a>')+'</p></form>';
   d.querySelector('.auSw').onclick=e=>{e.preventDefault();d.dataset.m=join?'in':'join';if(join&&inv){history.replaceState(null,'',location.pathname)}auGate()};
+  if(!join)d.querySelector('.auFg').onclick=e=>{e.preventDefault();auForgot()};
   const f=d.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),E=f.querySelector('.auE');b.disabled=true;E.textContent='';
     try{const email=auEmail(f.em.value),password=f.pw.value;
       auSet(join?await auCall('signup',{email,password,data:{invite:f.inv.value.trim().toUpperCase()}}):await auCall('token?grant_type=password',{email,password}));
       if(join)history.replaceState(null,'',location.pathname);await auBoot()}catch(err){E.textContent=err.message}finally{b.disabled=false}}}
+/* v171: password recovery. Supabase mails a link back to this page with #access_token…&type=recovery; username logins (@players…test) have no mailbox */
+function auCard(h,intro,field,btn,send){const d=document.getElementById('au')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'au'}));
+  d.innerHTML='<form class="auC"><h3>🎄 '+h+'</h3><p class="auS">'+intro+'</p>'+field+'<p class="auE" role="alert"></p><button class="pill gold">'+btn+'</button><p class="auS"><a href="#" class="auSw">Back to sign in</a></p></form>';
+  d.querySelector('.auSw').onclick=e=>{e.preventDefault();history.replaceState(null,'',location.pathname+location.search);auGate()};
+  const f=d.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),E=f.querySelector('.auE');b.disabled=true;E.textContent='';
+    try{await send(f,E)}catch(err){E.textContent=err.message}finally{b.disabled=false}};return d}
+function auForgot(){auCard('Reset password','Enter the email you signed up with and we’ll send a link to choose a new password. Signed up with a username? Ask the game’s host to reset it.',
+  '<label>Email<input name="em" type="email" required autocomplete="email" autocapitalize="off" spellcheck="false"></label>','Send reset link',
+  async(f,E)=>{await auCall('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:f.em.value.trim().toLowerCase()});E.textContent='If that email has a login, a reset link is on its way. Check your inbox and spam folder.'})}
+function auNewPw(h){const tok=h.get('access_token');auCard('New password','Choose a new password for your login.',
+  '<label>New password<input name="pw" type="password" required minlength="8" autocomplete="new-password"></label>','Save and play',
+  async f=>{const user=await auCall('user',{password:f.pw.value},tok);auSet({access_token:tok,refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600,user});
+    history.replaceState(null,'',location.pathname+location.search);await auBoot()})}
 {const st=document.createElement('style');st.textContent=
  '#au{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(6,8,14,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'+
  '#au .auC{box-sizing:border-box;width:min(380px,calc(100% - 28px));padding:20px 20px 16px;border-radius:18px;color:#f6ecd8;font:15px/1.4 -apple-system,system-ui,sans-serif;background:linear-gradient(#2c1d12,#1b120b);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(232,198,110,.3) inset}'+
@@ -8154,14 +8219,17 @@ function auGate(msg){let d=document.getElementById('au');if(msg===false){if(d)d.
  '#au label{display:block;margin:0 0 10px;font-size:13px;opacity:.9}#au input{display:block;box-sizing:border-box;width:100%;margin-top:4px;font:16px -apple-system,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#fff}'+
  '#au .auE{min-height:1.2em;margin:4px 0 10px;color:#ffb4a0}#au button{width:100%;font:600 15px -apple-system,system-ui,sans-serif;border:0;border-radius:999px;padding:11px 18px;cursor:pointer;color:#1a1208;background:linear-gradient(#e8c66e,#b8862a)}#au button:disabled{opacity:.6}';document.head.appendChild(st)}
 /* the lobby card shows who is signed in, a sign-out button and invites */
-{const _d=lbDraw;lbDraw=function(){const r=_d.apply(this,arguments);const el=document.getElementById('lob');if(!LB.open||!el||!AU.me||LB.mode!=='room')return r;const M=el.querySelector('.lbMe');if(!M||M.querySelector('.auRow'))return r;
+{const _d=lbDraw;lbDraw=function(){const r=_d.apply(this,arguments);const el=document.getElementById('lob');if(!LB.open||!el||!AU.me||LB.mode==='look')return r;const M=el.querySelector('.lbMe');if(!M||M.querySelector('.auRow'))return r;
   const p=document.createElement('div');p.className='auRow';p.innerHTML='<p class="lbS">Signed in as <b>'+lbEsc(auShown())+'</b>'+(AU.me.age==='child'?' · child account':'')+'</p><div class="row">'+(AU.me.age==='adult'?'<button type="button" class="pill" id="auInv">✉️ Invite</button>':'')+'<button type="button" class="pill" id="auOut">Sign out</button></div><p class="lbS auI"></p>';M.appendChild(p);
-  p.querySelector('#auOut').onclick=auOut;const ib=p.querySelector('#auInv');if(ib)ib.onclick=()=>auInvite(p.querySelector('.auI'));return r}}
+  p.querySelector('#auOut').onclick=auOut;auSaveUI();const ib=p.querySelector('#auInv');if(ib)ib.onclick=()=>auInvite(p.querySelector('.auI'));return r}}
 function auInvite(box){const ages=AU.me.admin?[['adult','🧑 An adult'],['child','🧒 A child']]:[['child','🧒 My child']];
   box.innerHTML='Who is it for? '+ages.map(([a,l])=>'<button type="button" class="pill" data-a="'+a+'">'+l+'</button>').join(' ');
   box.querySelectorAll('button').forEach(b=>b.onclick=async()=>{box.textContent='Making a code…';try{const c=await ecRpc('invite_make',{p_age:b.dataset.a});const link=LB.link+'?invite='+c;
     box.innerHTML='Code <b style="letter-spacing:.1em">'+lbEsc(c)+'</b> ('+(b.dataset.a==='child'?'child':'adult')+', works once, 14 days)<br><a href="'+link+'" target="_blank" rel="noopener">'+lbEsc(link)+'</a>';try{navigator.clipboard.writeText(link)}catch(_){}}catch(e){box.textContent=e.message}})}
-if(/HeadlessChrome/.test(navigator.userAgent)&&!/[?&]auth\b/.test(location.search))AU.ready=true;else auBoot();
+{const h=new URLSearchParams(location.hash.slice(1));
+if(h.get('type')==='recovery'&&h.get('access_token'))auNewPw(h);
+else if(h.get('error_code')){history.replaceState(null,'',location.pathname+location.search);AU.s?auBoot():(auForgot(),document.querySelector('#au .auE').textContent='That reset link has expired or was already used. Ask for a new one below.')}
+else if(/HeadlessChrome/.test(navigator.userAgent)&&!/[?&]auth\b/.test(location.search))AU.ready=true;else auBoot()}
 /* a wallet that failed to open once (a network hiccup) is tried again, instead of staying 'Offline' for the whole visit */
 setInterval(()=>{if(AU.ready&&EC.ok===false&&!EC.busy&&navigator.onLine&&!(AU.me&&AU.me.age==='child')){EC.ok=null;ecOpen()}},20e3);
 
@@ -16692,7 +16760,7 @@ function xrOutfitChoice(title,yes,no,choose){
  d.oncancel=()=>{V3.keys={};d.remove()};document.body.appendChild(d);d.showModal();
 }
 function xrSwim(x,z,change){if(V3.mode!=='walk')return;if(change===undefined)return xrOutfitChoice('What would you like to swim in?','Switch to swimwear','Keep my current outfit',v=>xrSwim(x,z,v));V3.pose=null;XR.swim={x,z,shore:[x,xrShore(x)-4],fit:LOOK.fit};if(change)hxWear('swim');XR.ride=null;V3.mode='trailswim';V3.pos.set(x,0,z);V3.yaw=Math.PI;V3.keys={};V3.tgt=null;V3.path=null;V3.near=undefined;xrHud(true);if(MP.ok)mpPos(true);v3Msg(COARSE?'Swim inside the buoyed cove · tap Return to shore to leave':'Swim inside the buoyed cove · E returns to the shore',3500)}
-function xrStop(home,restore,done){const r=XR.ride,s=XR.swim;if(!r&&!s)return;if(s&&LOOK.fit!==s.fit&&restore===undefined)return xrOutfitChoice('What would you like to wear ashore?','Restore my previous outfit','Keep my current outfit',v=>xrStop(home,v,done));if(s){if(restore)hxWear(s.fit);V3.pos.set(s.shore[0],0,s.shore[1]);}else if(home){r.g.position.set(r.home[0],0,r.home[1]);V3.pos.copy(r.g.position).add(new THREE.Vector3(1.2,0,0))}else V3.pos.copy(r.g.position).add(new THREE.Vector3(1.2,0,0));if(r){r.act.p.copy(r.g.position).add(new THREE.Vector3(1.1,0,0));r.act.r=2.6;r.g.rotation.x=0;if(r.roof)r.roof.visible=true;for(const l of r.legs||[])l.rotation.x=0;for(const k of r.knees||[])k.rotation.x=0}XR.ride=null;XR.swim=null;V3.mode='walk';V3.gy=0;V3.keys={};V3.near=undefined;const a=ME.av;if(a)a.g.rotation.x=0;xrHud(false);walkClamp(V3.pos);if(MP.ok)mpPos(true);if(done)done()}
+function xrStop(home,restore,done){const r=XR.ride,s=XR.swim;if(!r&&!s)return;if(s&&LOOK.fit!==s.fit&&restore===undefined)return xrOutfitChoice('What would you like to wear ashore?','Restore my previous outfit','Keep my current outfit',v=>xrStop(home,v,done));if(s){if(restore)hxWear(s.fit);V3.pos.set(s.shore[0],0,s.shore[1]);}else if(home){r.g.position.set(r.home[0],0,r.home[1]);V3.pos.copy(r.g.position).add(new THREE.Vector3(1.2,0,0))}else V3.pos.copy(r.g.position).add(new THREE.Vector3(1.2,0,0));if(r){r.act.p.copy(r.g.position).add(new THREE.Vector3(1.1,0,0));r.act.r=2.6;r.g.rotation.x=0;if(r.roof)r.roof.visible=true;for(const l of r.legs||[])l.rotation.x=0;for(const k of r.knees||[])k.rotation.x=0}XR.ride=null;XR.swim=null;V3.mode='walk';V3.gy=0;V3.keys={};V3.near=undefined;const a=ME.av;if(a)a.g.rotation.x=0;xrHud(false);clearTimeout(v3mt);document.getElementById('vMsg').style.opacity=0;walkClamp(V3.pos);if(MP.ok)mpPos(true);if(done)done()}
 function xrHud(show){let h=document.getElementById('xrRideHud');if(!h){h=document.createElement('div');h.id='xrRideHud';h.style.cssText='position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:25;display:none;gap:8px;flex-wrap:wrap;justify-content:center;width:min(95vw,680px)';document.body.appendChild(h);for(const [text,k]of[['◀','l'],['▲','f'],['▼','b'],['▶','r']]){const b=document.createElement('button');b.textContent=text;b.style.cssText='padding:14px;border:1px solid #d6bd8b;border-radius:12px;background:#233b33;color:#fff4d9;font-size:18px;touch-action:none';b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();b.setPointerCapture(e.pointerId);V3.keys[k]=true};for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>V3.keys[k]=false);h.appendChild(b)}for(const [text,fn]of[['Dismount / shore (E)',()=>xrStop(false)],['Return to stable / bike rack',()=>xrStop(true)]]){const b=document.createElement('button');b.textContent=text;b.style.cssText='padding:12px;border:0;border-radius:12px;background:#d9bd7a;color:#152720;font:600 14px system-ui';b.onclick=e=>{e.stopPropagation();fn()};h.appendChild(b)}}h.style.display=show?'flex':'none';if(show){const b=h.querySelectorAll('button');b[4].textContent=XR.swim?(COARSE?'Return to shore':'Return to shore (E)'):(COARSE?'Dismount':'Dismount (E)');b[5].style.display=XR.swim?'none':''}}
 function xrClamp(p){const B=XR.bounds;p.x=Math.max(B[0]+1,Math.min(B[1]-1,p.x));p.z=Math.max(150,Math.min(xrShore(p.x)-2,p.z));for(const b of XR.walls)if(p.x>b[0]-.3&&p.x<b[1]+.3&&p.z>b[2]-.3&&p.z<b[3]+.3){const q=[[b[0]-.31-p.x,0],[b[1]+.31-p.x,0],[0,b[2]-.31-p.z],[0,b[3]+.31-p.z]].sort((a,b)=>Math.hypot(...a)-Math.hypot(...b))[0];p.x+=q[0];p.z+=q[1]}
  for(const [x,z]of XR.trunks||[]){const dx=p.x-x,dz=p.z-z,l=Math.hypot(dx,dz);if(l<.8&&l>.001){p.x=x+dx/l*.8;p.z=z+dz/l*.8}}for(let n=0;n<2;n++){const d=xrCreek(p.x,p.z,n);if(p.z>155&&p.z<xrShore(p.x)&&Math.abs(d)<1.9&&!XR.bridges.some(b=>Math.abs(p.z-b[1])<2.1&&Math.abs(p.x-b[0])<3)){p.x+=(Math.sign(d)||1)*(1.9-Math.abs(d))}}}
@@ -16725,6 +16793,24 @@ function xrPeerClear(q){const r=q?.xrModel;if(!r)return;r.g.removeFromParent();c
 addEventListener('keydown',e=>{const d=document.getElementById('xrGuide');if(!d?.open)return;if(e.key==='Escape'){e.preventDefault();d.close()}e.stopImmediatePropagation()},true);
 {const draw=vmDraw;vmDraw=function(){draw.apply(this,arguments);if(!VM.on||!XR.built||V3.pos.x<880)return;const el=document.getElementById('vMap'),cv=el?.querySelector('canvas');if(!cv)return;const q=cv.getContext('2d'),W=cv.clientWidth,H=cv.clientHeight,sc=VM.sc,U=z=>(z-VM.cz)*sc+W/2,V=x=>(VM.cx-x)*sc+H/2;const shape=(P,color)=>{q.beginPath();P.forEach(([x,z],i)=>i?q.lineTo(U(z),V(x)):q.moveTo(U(z),V(x)));q.closePath();q.fillStyle=color;q.fill()};shape([[905,-155],[1385,-155],[1385,380],[905,380]],'#3b7180');const land=[[905,-155],[1385,-155]];for(let x=1385;x>=905;x-=8)land.push([x,xrShore(x)]);shape(land,'#365443');const path=(P,c,w)=>{q.strokeStyle=c;q.lineWidth=w;q.beginPath();P.forEach(([x,z],i)=>i?q.lineTo(U(z),V(x)):q.moveTo(U(z),V(x)));q.stroke()};path([...WD.loop,WD.loop[0]],'#c5b584',2);path(XR.route,'#f1d59a',3);const creek=[];for(let x=905;x<=1385;x+=4)creek.push([x,wdCreekZ(x)]);path(creek,'#7db0c0',3);for(const n of[0,1]){const P=[];for(let z=145;z<=280;z+=3)P.push([n?1302+6*Math.sin(z/19):1045+7*Math.sin(z/22),z]);path(P,'#7db0c0',3)}for(const [text,x,z]of[['Meadow exit',909,0],['Stables & bikes',980,185],['Pine & Water Café',1205,224],['Fern Falls',1339,215],['Swim cove',1140,xrShore(1140)+7],['Swim cove',1260,xrShore(1260)+7]]){q.fillStyle='#ffdc93';q.beginPath();q.arc(U(z),V(x),4,0,Math.PI*2);q.fill();q.font='600 12px system-ui';q.textAlign='left';q.fillStyle='#fff3d4';q.fillText(text,U(z)+8,V(x)+4)}q.fillStyle='#fff';q.strokeStyle='#174939';q.lineWidth=2;q.beginPath();q.arc(U(V3.pos.z),V(V3.pos.x),6,0,Math.PI*2);q.fill();q.stroke();el.querySelector('.vmC').textContent='Woodland & Shore';XR.mapDrawn=true}}
 
+/* Social poses must reach the visible human rig as well as the old anchor. */
+function rbSocialReset(m){if(!m)return;for(const [b,q]of m.userData.socialPose||[])b.quaternion.copy(q);delete m.userData.socialPose}
+function rbSocial(m,k){if(!m||!['hug','kiss','lead','follow'].includes(k))return;const bends=[];
+ for(const [i,side]of ['L','R'].entries()){
+  const s=i?1:-1,arm='Bip01_'+side+'_UpperArm',elbow='Bip01_'+side+'_Forearm';
+  if(k==='hug')bends.push([arm,'x',-1.25],[arm,'z',-s*.32],[elbow,'x',-.25],[elbow,'z',-s*1.15]);
+  else if(k==='kiss')bends.push([arm,'x',-.75],[arm,'z',-s*.22],[elbow,'x',-.55],[elbow,'z',s*.5]);
+  else if(i===(k==='lead'?0:1))bends.push([arm,'z',s*.3],[elbow,'x',-.12]);
+ }
+ const bones=[...new Set(bends.map(([n])=>m.getObjectByName(n)).filter(Boolean))];m.userData.socialPose=bones.map(b=>[b,b.quaternion.clone()]);
+ for(const [n,ax,a]of bends)rbBend(m,n,ax,a);
+}
+{const peer=rbPeer;rbPeer=function(q,dt){rbSocialReset(q.rg);const r=peer.apply(this,arguments);if(q.rg?.visible&&!q.ps)rbSocial(q.rg,q.pz?.k);return r}}
+{const frame=meFrame;meFrame=function(){rbSocialReset(RG.g);return frame.apply(this,arguments)}}
+{const pair=mpPairLocal;mpPairLocal=function(dt,T){const r=pair.apply(this,arguments),k=MP.my?.k;if(!RG.on)return r;
+ if((k==='hug'||k==='kiss')&&MP.me?.g.visible){rgLoad();if(!RG.g)return r;rgLook();rbTex(RG.g,LOOK);RG.g.visible=true;RG.g.position.copy(MP.me.g.position);RG.g.rotation.copy(MP.me.g.rotation);MP.me.g.visible=false;rgPlay('Idle_Loop');RG.mx.update(dt)}
+ if(RG.g?.visible)rbSocial(RG.g,k);return r}}
+
 /* UI changes preserve the original buttons and their event handlers. */
 function hudDrawer(parent,label,ids){const d=document.createElement('details');d.className='hudDrawer';const s=document.createElement('summary');s.textContent=label;d.append(s);const panel=document.createElement('div');panel.className='hudPanel';d.append(panel);parent.append(d);for(const [id,label] of ids){const b=document.getElementById(id);if(b){b.dataset.label=label;b.setAttribute('aria-label',label);panel.append(b)}}d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.hudDrawer').forEach(o=>{if(o!==d)o.open=false})});for(const ev of ['pointerdown','pointerup','click','touchstart','wheel'])d.addEventListener(ev,e=>e.stopPropagation(),{passive:ev!=='click'});return d}
 const bar=document.getElementById('bar');
@@ -16751,7 +16837,9 @@ if(UI_PREVIEW)ecRpc=async function(fn,args){if(fn==='econ_open'||fn==='econ_seen
 let buying158=false;const _buy158=v3Buy;v3Buy=async function(id,a){if(buying158)return;buying158=true;try{if(!isKid()){const st=await ecRpc('market_buy',ecA({p_item:id}));ecSet(st)}_buy158(id,a)}catch(e){v3Msg(e.message,3500)}finally{buying158=false}};
 ecOpen();
 const journey=document.createElement('div');
-setInterval(()=>hint158.hidden=!!V3.inH,1000);
+function townHintUpdate(){hint158.hidden=!!V3.inH||V3.mode!=='walk'||!!V3.pose||Number(document.getElementById('vMsg').style.opacity)>0}
+setInterval(townHintUpdate,100);
+const msg168=v3Msg;v3Msg=function(){const r=msg168.apply(this,arguments);townHintUpdate();return r};
 
 /* The welcome and challenge HUD use the existing saved progress and challenge list. */
 journey.remove();
@@ -16832,7 +16920,7 @@ async function capturePhoto158(){
 document.getElementById('snap').onclick=capturePhoto158;for(const id of ['postcard158','photoFrame158','photoStats158'])document.getElementById(id).onchange=()=>renderPhoto158().catch(e=>{document.getElementById('saveNote').textContent=e.message});
 // Replace the original share-first download handler so Download always downloads.
 const saveOriginal158=document.getElementById('save'),save158=saveOriginal158.cloneNode(true);saveOriginal158.replaceWith(save158);save158.addEventListener('click',()=>{setTimeout(()=>{document.getElementById('saveNote').textContent='On a phone, you can also press and hold the image to save it.'},0)});
-document.getElementById('sharePhoto158').onclick=async()=>{if(!photoBlob)return;try{await navigator.share({files:[new File([photoBlob],PNAME,{type:'image/png'})],title:'A lakeside holiday postcard'})}catch(e){if(e.name!=='AbortError')document.getElementById('saveNote').textContent='Sharing was unavailable. Use Save photo instead.'}};
+document.getElementById('sharePhoto158').onclick=async()=>{if(!photoBlob)return;try{await navigator.share({files:[new File([photoBlob],PNAME,{type:'image/png'})],title:photo158.dataset.place==='falls'?'A moment at Fern Falls':'A lakeside holiday postcard'})}catch(e){if(e.name!=='AbortError')document.getElementById('saveNote').textContent='Sharing was unavailable. Use Save photo instead.'}};
 const townPhoto158=document.createElement('button');townPhoto158.id='vPhoto158';townPhoto158.textContent='📷';townPhoto158.dataset.label='Photo';townPhoto158.title='Capture Old Town without the HUD';townPhoto158.onclick=capturePhoto158;document.querySelector('#vSide .hudPanel').append(townPhoto158);
 // Modal keyboard shortcuts must not move the character or leave town.
 for(const ev of ['keydown','keyup','keypress'])for(const el of [welcome158,modal158])el.addEventListener(ev,e=>e.stopPropagation());
@@ -16848,4 +16936,218 @@ document.body.append(townExit160);
 function v3ConfirmLeave(){if(townExit160.open)return;V3.keys={};V3.joy=null;V3.tgt=null;V3.path=null;if(document.pointerLockElement)document.exitPointerLock();townExit160.showModal()}
 for(const ev of ['keydown','keyup','keypress'])townExit160.addEventListener(ev,e=>e.stopPropagation());
 townExit160.addEventListener('close',()=>{if(townExit160.returnValue==='leave')v3Close();townExit160.returnValue=''});
+
+/* Fern Falls reuses outdoor seating, lobby messages and the existing photo preview. */
+const DATE={x:1334,z:202.5,yaw:.38,built:false,res:new Map(),pending:null,invite:null,photo:0,generation:0,photoTimer:null,audio:null};
+function dateId(){return LB.id||'falls-solo'}
+function datePoint(i){const d=i===0?-.46:.46;return [DATE.x+Math.cos(DATE.yaw)*d,DATE.z-Math.sin(DATE.yaw)*d]}
+function dateHere(){return V3.on&&V3.pos&&V3.mode==='walk'&&!V3.inH&&!V3.boat&&Math.hypot(V3.pos.x-DATE.x,V3.pos.z-DATE.z)<9}
+function dateNear(q){return q&&q.pl==='town'&&!q.hs&&performance.now()-q.last<12000&&Math.hypot(q.x-DATE.x,q.z-DATE.z)<9}
+function dateBroker(){if(!MP.ok)return dateId();return [dateId(),...[...MP.peers.values()].filter(dateNear).map(q=>q.id)].filter(Boolean).sort()[0]}
+function dateOwner(i){if(V3.pose?.date===i)return dateId();for(const q of MP.peers.values())if(dateNear(q)&&q.ds===i)return q.id;const r=DATE.res.get(i);if(r&&r.until>performance.now())return r.id;DATE.res.delete(i);return null}
+function dateSay(text){v3Msg(text,3000)}
+function dateSend(op,to,extra={}){const p={id:dateId(),op,to,...extra};if(to===dateId())dateReceive(p);else mpSend('falls',p)}
+function dateSit(i){if(![0,1].includes(i)||!dateHere()||MP.my||DATE.pending)return dateSay('Finish your current action before sitting');if(V3.pose?.date===i)return;if(dateOwner(i))return dateSay('That seat is occupied');
+ const token=dateId()+':'+performance.now();DATE.pending={i,token,until:performance.now()+4000};dateSend('seat',dateBroker(),{s:i,token});dateUI()}
+function dateSeat(i){if(!dateHere()||MP.my)return;if(V3.pose)hsStand();const [x,z]=datePoint(i);xrSeat(x,z,DATE.yaw,.48);V3.pose.date=i;ME.view='third';V3.pose.up=[x-Math.sin(DATE.yaw)*1.3,z-Math.cos(DATE.yaw)*1.3];if(MP.ok)mpPos(true);dateSay('Fern Falls · sit a while, or invite someone to join you');dateUI()}
+function dateReceive(p){if(!p||typeof p.id!=='string'||p.to!==dateId()||!dateHere())return;const own=p.id===dateId(),q=MP.peers.get(p.id);if(!own&&!dateNear(q))return;
+ if(p.op==='seat'){
+  if(dateBroker()!==dateId()||![0,1].includes(p.s)||typeof p.token!=='string'||p.token.length>120)return;
+  const free=!dateOwner(p.s);if(free)DATE.res.set(p.s,{id:p.id,token:p.token,until:performance.now()+5000});dateSend('grant',p.id,{s:p.s,token:p.token,ok:free});
+ }else if(p.op==='grant'){
+  const r=DATE.pending;if(p.id!==dateBroker()||!r||r.i!==p.s||r.token!==p.token||performance.now()>r.until)return;DATE.pending=null;
+  if(p.ok===true&&(!dateOwner(p.s)||dateOwner(p.s)===dateId()))dateSeat(p.s);else dateSay('That seat was just taken · try the other seat');
+ }else if(p.op==='invite'){
+  if(DATE.invite||V3.pose?.date!=null||MP.my)return;DATE.invite={id:p.id,until:performance.now()+15000};const d=document.getElementById('dateInvite');d.querySelector('p').textContent=q.n+' invites you to sit by Fern Falls. Join them?';d.showModal();V3.keys={};V3.joy=null;if(document.pointerLockElement)document.exitPointerLock();
+ }else if(p.op==='reply')dateSay(q.n+(p.ok?' is joining you':' declined the invitation'));
+}
+function dateAnswer(ok){const a=DATE.invite;DATE.invite=null;document.getElementById('dateInvite').close();V3.keys={};if(!a)return;if(!dateHere()||!dateNear(MP.peers.get(a.id))||performance.now()>a.until)ok=false;
+ if(ok){const free=[0,1].find(i=>!dateOwner(i));if(free==null){ok=false;dateSay('Both seats are occupied')}else dateSit(free)}dateSend('reply',a.id,{ok})}
+function dateInvite(){const id=document.getElementById('datePartner').value,q=MP.peers.get(id);if(!dateNear(q))return dateSay('Choose someone nearby in your lobby');if([0,1].every(i=>dateOwner(i)))return dateSay('Both seats are occupied');dateSend('invite',id);dateSay('Invitation sent to '+q.n)}
+function datePose(k){if(!dateHere()||DATE.photo)return;const q=mpNear();if(!q)return dateSay('Walk up to your companion to choose a pose together');if(V3.pose)hsStand();mpAsk(k)}
+function dateCancelPhoto(){DATE.photo=0;clearTimeout(DATE.photoTimer);DATE.photoTimer=null;document.getElementById('dateCountdown').hidden=true;dateUI()}
+async function datePhoto(){if(!dateHere()||DATE.photo||photoBusy158)return;V3.keys={};V3.joy=null;V3.tgt=null;const token=++DATE.generation;DATE.photo=token;DATE.photoPos=V3.pos.clone();let count=3;const el=document.getElementById('dateCountdown');el.hidden=false;
+ const tick=async()=>{if(DATE.photo!==token)return;if(!dateHere()||V3.pos.distanceTo(DATE.photoPos)>.35){dateCancelPhoto();return}if(count){el.textContent='Photo in '+count+' · tap to cancel';count--;DATE.photoTimer=setTimeout(tick,1000);return}
+  el.textContent='Taking your photo…';try{const ren=S3.ren,size=ren.getSize(new THREE.Vector2()),pixelRatio=ren.getPixelRatio(),cam=new THREE.PerspectiveCamera(53,1.6,.1,700);cam.position.set(1327,3.1,199);cam.lookAt(1337,2.9,209.6);photoSource158=document.createElement('canvas');photoSource158.width=1440;photoSource158.height=900;
+   try{ren.setPixelRatio(1);ren.setSize(1440,900,false);S3.scene.updateMatrixWorld(true);ren.render(S3.scene,cam);photoSource158.getContext('2d').drawImage(ren.domElement,0,0)}finally{ren.setPixelRatio(pixelRatio);ren.setSize(size.x,size.y,false);ren.render(S3.scene,S3.cam)}
+   photo158.alt='Keepsake photo at Fern Falls';photo158.dataset.place='falls';document.getElementById('save').download='fern-falls-keepsake.png';photoPortrait158={x:0,y:0,w:photoSource158.width,h:photoSource158.height};document.getElementById('postcard158').value='none';document.getElementById('photoStats158').checked=false;document.getElementById('photoFrame158').value='wide';document.querySelector('#photoFrame158 option[value="wide"]').textContent='Wide (Fern Falls)';await renderPhoto158();if(DATE.photo===token){modal158.style.display='flex';document.getElementById('saveNote').textContent='Your Fern Falls keepsake · save or share when you choose.'}}
+  catch(e){dateSay('Photo could not be taken: '+e.message)}finally{S3.ren.render(S3.scene,S3.cam);dateCancelPhoto()}};
+ tick();dateUI()}
+function dateSound(){if(!AC||AC.state!=='running')return;const near=V3.on&&!V3.inH&&!V3.boat?Math.max(0,1-Math.hypot(V3.pos.x-1339,V3.pos.z-215)/45):0;
+ if(near&&!DATE.audio){const n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();n.buffer=noise(AC);n.loop=true;f.type='lowpass';f.frequency.value=1800;g.gain.value=0;n.connect(f).connect(g).connect(master);n.start();DATE.audio={n,f,g}}
+ if(DATE.audio)DATE.audio.g.gain.setTargetAtTime(document.hidden?0:near*near*.13,AC.currentTime,.5)}
+function dateUI(){const el=document.getElementById('dateStop');if(!el)return;const here=dateHere()&&!VM.on;el.hidden=!here;document.body.classList.toggle('atDateStop',here);if(!here){el.open=false;if(DATE.photo)dateCancelPhoto();if(DATE.invite)dateAnswer(false);DATE.pending=null;return}
+ for(const i of [0,1]){const b=el.querySelector('[data-seat="'+i+'"]'),owner=dateOwner(i);b.disabled=!!owner||!!DATE.pending||!!MP.my;b.textContent=(i?'Right':'Left')+' seat'+(owner===dateId()?' · yours':owner?' · occupied':' · sit')}
+ const select=document.getElementById('datePartner'),peers=[...MP.peers.values()].filter(dateNear),signature=JSON.stringify(peers.map(q=>[q.id,q.n]));if(select.dataset.peers!==signature){const old=select.value;select.textContent='';for(const q of peers){const o=document.createElement('option');o.value=q.id;o.textContent=q.n;select.append(o)}if(!peers.length){const o=document.createElement('option');o.textContent='No companion nearby';o.value='';select.append(o)}if(peers.some(q=>q.id===old))select.value=old;select.dataset.peers=signature}
+ el.querySelector('[data-date="invite"]').disabled=!peers.length||!!DATE.pending;el.querySelector('[data-date="photo"]').disabled=!!DATE.photo;el.querySelector('[data-date="stand"]').hidden=V3.pose?.date==null;el.querySelector('[data-date="chat"]').disabled=!LB.on;
+}
+function dateBuild(){if(DATE.built||!XR.built)return;DATE.built=true;
+ // Replace only the falls bench; the rest of the woodland seats keep their behavior.
+ const old=XR.seats.find(g=>Math.hypot(g.position.x-1329,g.position.z-207)<.1);if(old){old.position.set(DATE.x,0,DATE.z);old.rotation.y=DATE.yaw;const a=XR.acts.find(a=>Math.hypot(a.p.x-1329,a.p.z-207)<.1);if(a){a.p.set(DATE.x,0,DATE.z);a.lab='Fern Falls · sit, invite & take a photo';a.r=3;a.go=()=>{document.getElementById('dateStop').open=true;dateUI()}}}
+ const gravel=cvs(128,128),g=gravel.getContext('2d');g.fillStyle='#817b6a';g.fillRect(0,0,128,128);for(let i=0;i<2200;i++){g.fillStyle=['#a59d89','#706e60','#c0b49d'][i%3];g.fillRect(Math.random()*128,Math.random()*128,1+Math.random()*2,1)}const pad=xrMesh(new THREE.CircleGeometry(2.15,32),new THREE.MeshLambertMaterial({map:tex(gravel,[4,4])}),[DATE.x,.068,DATE.z],[1.3,1,1]);pad.rotation.x=-Math.PI/2;
+ const c=cvs(128,128),q=c.getContext('2d');for(let i=0;i<9;i++){const a=-1.2+i*.3,x=64+Math.sin(a)*55,y=124-Math.cos(a)*84;q.strokeStyle='#41683a';q.lineWidth=2;q.beginPath();q.moveTo(64,124);q.lineTo(x,y);q.stroke();for(let j=2;j<13;j++){const t=j/13,l=11*(1-t*.65);q.fillStyle='#335c31';for(const s of [-1,1]){q.beginPath();q.ellipse(64+(x-64)*t+s*l*.6,124+(y-124)*t,l,2,a+s,0,6.3);q.fill()}}}
+ const fg=new THREE.PlaneGeometry(1.7,1.3);fg.translate(0,.65,0);const fm=new THREE.MeshLambertMaterial({map:tex(c),transparent:true,alphaTest:.4,side:THREE.DoubleSide});for(const [x,z]of [[1331,201],[1331.5,203.8],[1336,201],[1336.7,203],[1332,204.7],[1337,202.8]]){const f=new THREE.Group();f.position.set(x,0,z);for(let i=0;i<2;i++){const m=new THREE.Mesh(fg,fm);m.rotation.y=i*Math.PI/2;f.add(m)}XR.g.add(f)}
+}
+const datePanel=document.createElement('details');datePanel.id='dateStop';datePanel.hidden=true;datePanel.innerHTML='<summary>Fern Falls <span>sit · invite · photo</span></summary><div class="dateBody"><p>A quiet stop beside the water</p><div class="dateSeats"><button data-seat="0">Left seat · sit</button><button data-seat="1">Right seat · sit</button></div><label for="datePartner">Nearby companion</label><select id="datePartner"></select><button data-date="invite">Invite to sit</button><div class="dateActions"><button data-date="chat">Chat</button><button data-pose="hug">Hug</button><button data-pose="kiss">Kiss</button><button data-pose="hand">Walk hand in hand</button><button data-date="photo">Take a photo</button><button data-date="stand">Stand up</button></div><small>Poses happen beside the bench, after your companion accepts.</small><small class="dateDemoLabel" hidden>Alex is a simulated companion for this preview.</small></div>';document.body.append(datePanel);
+const dateInviteDialog=document.createElement('dialog');dateInviteDialog.id='dateInvite';dateInviteDialog.setAttribute('aria-label','Invitation to sit at Fern Falls');dateInviteDialog.innerHTML='<h2>Sit by the falls?</h2><p></p><div><button data-answer="yes">Join them</button><button data-answer="no">No thanks</button></div>';document.body.append(dateInviteDialog);
+const dateCountdown=document.createElement('button');dateCountdown.id='dateCountdown';dateCountdown.hidden=true;dateCountdown.onclick=dateCancelPhoto;document.body.append(dateCountdown);
+for(const ev of ['pointerdown','pointerup','click','touchstart','keydown','keyup']){datePanel.addEventListener(ev,e=>e.stopPropagation());dateInviteDialog.addEventListener(ev,e=>e.stopPropagation())}
+datePanel.querySelectorAll('[data-seat]').forEach(b=>b.onclick=()=>dateSit(Number(b.dataset.seat)));datePanel.querySelectorAll('[data-pose]').forEach(b=>b.onclick=()=>datePose(b.dataset.pose));
+for(const [key,fn]of Object.entries({invite:dateInvite,photo:datePhoto,stand:()=>hsStand(),chat:()=>mpChat(true)}))datePanel.querySelector('[data-date="'+key+'"]').onclick=fn;
+dateInviteDialog.querySelector('[data-answer="yes"]').onclick=()=>dateAnswer(true);dateInviteDialog.querySelector('[data-answer="no"]').onclick=()=>dateAnswer(false);dateInviteDialog.oncancel=e=>{e.preventDefault();dateAnswer(false)};
+{const build=xrBuild;xrBuild=function(){const r=build.apply(this,arguments);dateBuild();return r}}
+{const stand=hsStand;hsStand=function(){const was=V3.pose?.date!=null;const r=stand.apply(this,arguments);if(was){for(const [i,s]of DATE.res)if(s.id===dateId())DATE.res.delete(i);if(MP.ok)mpPos(true);dateUI()}return r}}
+{const send=mpSend;mpSend=function(ev,p){if(ev==='pos'&&V3.pose?.date!=null)p.dseat=V3.pose.date;return send.apply(this,arguments)}}
+{const receive=mpOn;mpOn=function(ev,p){if(ev==='falls'){dateReceive(p);return}const prior=MP.peers.get(p?.id)?.ds;const r=receive.apply(this,arguments);if(ev==='pos'){const q=MP.peers.get(p?.id);if(q){q.ds=null;if([0,1].includes(p.dseat)&&p.ps==='sit'&&p.pl==='town'&&!p.hs){const [x,z]=datePoint(p.dseat);if(Math.hypot(p.x-x,p.z-z)<.15)q.ds=p.dseat}if(prior!=null&&q.ds==null)for(const [i,s]of DATE.res)if(s.id===p.id)DATE.res.delete(i)}}return r}}
+{const drop=mpDrop;mpDrop=function(id){const q=MP.peers.get(id);q?.rg?.removeFromParent();q?.rmx?.stopAllAction();for(const [i,r]of DATE.res)if(r.id===id)DATE.res.delete(i);if(DATE.invite?.id===id)dateAnswer(false);return drop.apply(this,arguments)}}
+{const close=v3Close;v3Close=function(){if(V3.pose?.date!=null)hsStand();dateCancelPhoto();if(DATE.invite)dateAnswer(false);DATE.pending=null;const r=close.apply(this,arguments);dateUI();dateSound();return r}}
+setInterval(()=>{if(DATE.pending&&performance.now()>DATE.pending.until){DATE.pending=null;dateSay('The seat request timed out · please try again')}if(DATE.invite&&performance.now()>DATE.invite.until)dateAnswer(false);dateUI();dateSound()},200);
+addEventListener('keydown',e=>{if(DATE.photo&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();dateCancelPhoto()}},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&DATE.photo)dateCancelPhoto();dateSound()});
+
+{const close=mpClose;mpClose=function(){if(V3.pose?.date!=null)hsStand();DATE.res.clear();DATE.pending=null;if(DATE.invite)dateAnswer(false);return close.apply(this,arguments)}}
+
+{const capture=capturePhoto158;capturePhoto158=async function(){delete photo158.dataset.place;photo158.alt='Photo of your Lakeside scene';document.getElementById('save').download=PNAME;return capture.apply(this,arguments)};document.getElementById('snap').onclick=capturePhoto158}
+
+/* v170: Fern Falls Camp beside the waterfall: a wooded hill behind the falls, an outflow creek to the lake,
+   two family chalets (couch, armchair, double bed, bunk bed, kitchen, dining table for six), a firepit circle,
+   a playground, pony rides, lakeside chairs and a carved-animal hunt for kids. Reuses XR seats, rides and walls. */
+const CAMP={built:false,dinner:new Set(),found:new Set(),chalets:[],plates:[],swings:[],castles:0,anim:null,BR:[1324.5,247]};
+function campOC(z){return 1325+2.2*Math.sin((z-212)/9)+1.2*Math.sin(z/5)}
+function campHill(x,z){const u=Math.max(0,1-Math.abs(x-1339)/19),v=z<218?0:Math.max(0,1-(z-218)/23);return 9.2*Math.pow(u,.7)*(v*v*(3-2*v))*(1+.08*Math.sin(x*.9+z*.7))}
+/* lying down: head at (hx,hz), feet towards (dx,dz); same fields the house beds use, so sleeping and bed poses keep working */
+function campLie(hx,hz,dx,dz,sh,up,bed,msg){if(V3.mode!=='walk')return;const a=meAv(),k=a.k||1;const s={k:'lie',bed:!!bed,sofa:!bed,hx,hz,dx,dz,cz:hz+dz,sh,up,msg};
+  V3.pose={xr:true,camp:{bed:!!bed},k:'lie',ax:hx+dx*1.66*k,az:hz+dz*1.66*k,ay:sh+.15,ry:Math.atan2(dx,dz),cx:hx+dx*.85,cz:hz+dz*.85,cy:sh+.45,gy:sh+.22-1.62,yaw:Math.atan2(-dx,-dz),px:hx,pz:hz,pitch:.85,s,up,hl:0};
+  V3.tgt=null;V3.path=null;V3.keys={};V3.pos.set(hx,0,hz);V3.yaw=Math.atan2(-dx,-dz)-(ME.view==='third'?Math.PI/2:0);V3.pitch=ME.view==='third'?-.5:.85;V3.near=undefined;if(AC&&AC.state==='running')ksPlay('cloth',.35);v3Msg(msg||'🛏️ You lie down · walk to get up',2600);if(typeof mpPos==='function'&&MP.ok)mpPos(true)}
+function campSit(x,z,ry,h,tag){xrSeat(x,z,ry,h);if(V3.pose)V3.pose.camp=tag||{}}
+function campAct(id,x,z,lab,go,r){return xrAct('camp'+id,x,z,lab,go,r||1.3)}
+function campChalet(i,cx,cz){const g=new THREE.Group();g.position.set(cx,0,cz);XR.g.add(g);const B=(m,u,y,w,su,sy,sw)=>xrBox(m,[u,y,w],[su,sy,sw],g);
+  const T=plTexs(),ced=xrMat('#9a7350');ced.map=T.ced.clone();ced.map.wrapS=ced.map.wrapT=THREE.RepeatWrapping;ced.map.repeat.set(2,1);ced.needsUpdate=true;
+  const floor=xrMat('#a27a52'),dark=xrMat('#4b3626'),white=xrMat('#efe8da'),glass=new THREE.MeshPhysicalMaterial({color:'#bcd6dc',transparent:true,opacity:.3,roughness:.1}),roofM=xrMat(S3.sea.snow?'#e6ecf2':'#3d4a44'),warm=new THREE.MeshBasicMaterial({color:'#ffd9a0'});
+  /* shell: front (u=-4.5, door) faces the firepit; walls are XR walls so you walk round them and in through the door */
+  B(floor,0,.06,0,9,.12,12);B(floor,-5.4,.1,0,1.8,.2,12);
+  for(const s of[-1,1]){B(ced,0,1.6,s*6,9,3.2,.2);XR.walls.push([cx-4.5,cx+4.5,cz+s*6-.15,cz+s*6+.15])}
+  B(ced,4.5,1.6,0,.2,3.2,12);XR.walls.push([cx+4.35,cx+4.65,cz-6,cz+6]);
+  B(ced,-4.5,1.6,-3.5,.2,3.2,5);B(ced,-4.5,1.6,3.5,.2,3.2,5);B(ced,-4.5,2.9,0,.2,.6,2);XR.walls.push([cx-4.65,cx-4.35,cz-6,cz-1],[cx-4.65,cx-4.35,cz+1,cz+6]);
+  for(const w of[-3.4,3.4]){B(glass,-4.5,1.7,w,.06,1.1,1.6);B(dark,-4.5,1.7,w,.24,1.2,.08);B(dark,-4.5,2.27,w,.24,.08,1.7);B(dark,-4.5,1.13,w,.24,.08,1.7)}
+  for(const w of[-3,3]){B(glass,4.5,1.8,w,.06,1,1.4);B(dark,4.5,1.8,w,.24,1.1,.07)}
+  /* a ceiling seen from inside; the gable roof above it hides for the third-person camera indoors */
+  {const c=xrMesh(S3.planeG,xrMat('#6a4a30'),[0,3.15,0],[9,12,1],g);c.rotation.x=Math.PI/2}
+  /* gable roof (hidden from inside) and gable ends */
+  const roof=new THREE.Group();g.add(roof);for(const s of[-1,1]){const r=xrBox(roofM,[s*2.45,3.7,0],[5.6,.2,13],roof);r.rotation.z=-s*.5}
+  const tri=new THREE.Shape();tri.moveTo(-6,0);tri.lineTo(6,0);tri.lineTo(0,1.85);tri.closePath();for(const s of[-1,1]){const m=xrMesh(new THREE.ShapeGeometry(tri),ced,[s*4.5,3.2,0],null,roof);m.rotation.y=Math.PI/2;m.material=ced.clone();m.material.side=THREE.DoubleSide}
+  const sg=cvs(256,64),q=sg.getContext('2d');q.fillStyle='#3a2a1c';q.fillRect(0,0,256,64);q.fillStyle='#f3e2bd';q.textAlign='center';q.font='600 28px Georgia';q.fillText(i?'Cedar Chalet':'Fern Chalet',128,42);xrMesh(S3.planeG,new THREE.MeshLambertMaterial({map:tex(sg)}),[-4.62,3.45,0],[2.2,.55,1],g).rotation.y=-Math.PI/2;
+  /* porch: railing, two chairs, a lantern */
+  for(const w of[-5.8,-2.5,2.5,5.8])B(dark,-6.2,.55,w,.1,.9,.1);B(dark,-6.2,1.0,-4.15,.08,.08,3.4);B(dark,-6.2,1.0,4.15,.08,.08,3.4);B(warm,-4.75,2.3,-1.3,.18,.26,.18);
+  for(const w of[-4.6,4.6]){B(xrMat('#8a5a34'),-5.4,.45,w,.6,.08,.6);B(xrMat('#8a5a34'),-5.1,.75,w,.08,.6,.6);campAct('porch'+i+w,cx-5.6,cz+w,'🪑 Sit on the porch',()=>campSit(cx-5.4,cz+w,-Math.PI/2,.5))}
+  /* kitchen along the back wall: counter, stove with burners, fridge, shelf */
+  B(xrMat('#6f4c32'),3.95,.47,-4,.8,.94,3.4);B(xrMat('#d8d0c0'),3.95,.96,-4,.86,.06,3.5);B(xrMat('#26282a'),3.95,.99,-4.6,.7,.02,.9);for(const d of[-.2,.2])for(const e of[-.2,.2])B(xrMat('#555'),3.8+d,1.01,-4.6+e,.18,.01,.18);B(white,4.05,1.0,-5.55,.8,2,.8);B(dark,4.2,1.9,-3.4,.3,.05,1.6);
+  for(let k=0;k<4;k++)B(xrMat(['#b3121c','#e8c66e','#2e5a3a','#efe8da'][k]),4.2,2.02,-4+k*.3,.18,.18,.12);
+  const pot=xrMesh(new THREE.CylinderGeometry(.18,.16,.2,12),xrMat('#2a2a2a'),[3.85,1.1,-4.4],null,g);
+  campAct('cook'+i,cx+3,cz-4.2,'🍳 Cook dinner for everyone',()=>campCook(i),1.4);
+  /* dining table for six */
+  const tw=xrMat('#7a5132');B(tw,1,.78,-3.6,1.1,.07,2.3);for(const a of[-.45,.45])for(const b of[-1,1])B(tw,1+a,.39,-3.6+b,.08,.78,.08);
+  const chair=(u,w,ry)=>{const c=new THREE.Group();c.position.set(u,0,w);c.rotation.y=ry;g.add(c);xrBox(tw,[0,.46,0],[.46,.06,.46],c);xrBox(tw,[0,.75,-.21],[.46,.55,.05],c);for(const a of[-.19,.19])for(const b of[-.19,.19])xrBox(tw,[a,.22,b],[.05,.45,.05],c);
+    campAct('seat'+i+'_'+u+'_'+w,cx+u,cz+w,'🪑 Sit at the table',()=>campSit(cx+u,cz+w,ry,.48,{table:i}),.75)};
+  chair(.15,-4.2,Math.PI/2);chair(.15,-3.0,Math.PI/2);chair(1.85,-4.2,-Math.PI/2);chair(1.85,-3.0,-Math.PI/2);chair(1,-5.05,0);chair(1,-2.15,Math.PI);
+  const pl=[];for(const [u,w] of[[.5,-4.2],[.5,-3],[1.5,-4.2],[1.5,-3],[1,-4.65],[1,-2.55]]){const p=new THREE.Group();p.position.set(u,.83,w);p.visible=false;g.add(p);xrMesh(new THREE.CylinderGeometry(.16,.13,.02,16),white,[0,0,0],null,p);xrMesh(S3.sphG,xrMat('#d8a24a'),[-.04,.04,0],[.08,.035,.07],p);xrMesh(S3.sphG,xrMat('#4f8a34'),[.06,.035,.03],[.05,.03,.05],p);xrMesh(S3.sphG,xrMat('#a3121c'),[.05,.035,-.05],[.03,.025,.03],p);pl.push(p)}
+  const bowl=new THREE.Group();bowl.position.set(1,.83,-3.6);bowl.visible=false;g.add(bowl);xrMesh(new THREE.CylinderGeometry(.22,.16,.14,16),xrMat('#c96a2a'),[0,.07,0],null,bowl);xrMesh(new THREE.CylinderGeometry(.2,.2,.02,16),xrMat('#e0b050'),[0,.13,0],null,bowl);pl.push(bowl);CAMP.plates[i]=pl;
+  /* sleeping corner: double bed and a bunk bed with a ladder, heads against the back wall */
+  const quilt=xrMat(i?'#2f5a7a':'#8f2a2a'),sheet=xrMat('#f2efe8');
+  B(tw,3.35,.25,1.2,2.2,.3,1.7);B(sheet,3.35,.47,1.2,2.1,.16,1.6);B(quilt,3.05,.57,1.2,1.5,.05,1.64);B(tw,4.42,.75,1.2,.12,1.1,1.7);for(const w of[.8,1.6])B(white,4.0,.62,w,.4,.12,.6);
+  campAct('bed'+i,cx+2.2,cz-.1,'🛏️ Lie on the bed',()=>campLie(cx+4.05,cz+1.2,-1,0,.55,[cx+2.2,cz-.1],true,'🛏️ You stretch out on the big bed · walk to get up'),1.3);
+  for(const y of[0,1.1]){B(tw,3.4,.3+y,5.1,2.1,.12,1.05);B(sheet,3.4,.42+y,5.1,2,.12,.95);B(xrMat(i?'#6a8a3a':'#c9a24a'),3.1,.5+y,5.1,1.4,.05,.98);B(white,4.15,.52+y,5.1,.35,.1,.6)}
+  for(const u of[2.4,4.4])for(const w of[4.6,5.6])B(tw,u,1.0,w,.08,2,.08);for(let k=0;k<5;k++)B(tw,2.35,.25+k*.33,4.55,.06,.04,.5);B(tw,2.35,1.0,4.3,.06,2,.05);B(tw,2.35,1.0,4.8,.06,2,.05);
+  campAct('bunkLo'+i,cx+1.9,cz+4.2,'🛏️ Lie on the bottom bunk',()=>campLie(cx+4.1,cz+5.1,-1,0,.45,[cx+1.9,cz+4.2],true,'🛏️ Snug in the bottom bunk · walk to get up'),1);
+  campAct('bunkHi'+i,cx+2.1,cz+3.7,'🪜 Climb to the top bunk',()=>campLie(cx+4.1,cz+5.1,-1,0,1.55,[cx+1.9,cz+4.2],true,'🪜 Up the ladder to the top bunk · walk to climb down'),1);
+  /* living corner: couch, armchair, coffee table, rug, wood stove */
+  const sofa=xrMat(i?'#5a6a4a':'#7a4a3a');B(sofa,-1.5,.25,5.45,2.3,.5,.9);B(sofa,-1.5,.7,5.85,2.3,.6,.25);for(const u of[-2.75,-.25])B(sofa,u,.5,5.45,.2,.5,.9);
+  for(const u of[-2.2,-1.5,-.8])campAct('sofa'+i+u,cx+u,cz+4.6,'🛋️ Sit on the couch',()=>campSit(cx+u,cz+5.3,Math.PI,.5,{sofa:i}),.75);
+  campAct('sofaLie'+i,cx-1.5,cz+4.4,'🛋️ Stretch out on the couch',()=>campLie(cx-2.5,cz+5.4,1,0,.5,[cx-1.5,cz+4.4],false,'🛋️ You stretch out on the couch · walk to get up'),.9);
+  B(sofa,-3.3,.3,2.6,.85,.5,.85);B(sofa,-3.3,.75,2.95,.85,.5,.18);campAct('arm'+i,cx-3.3,cz+2.0,'🪑 Sit in the armchair',()=>campSit(cx-3.3,cz+2.55,Math.PI,.5),.8);
+  B(tw,-1.5,.4,4.1,1.1,.06,.6);xrMesh(new THREE.CylinderGeometry(1.5,1.5,.01,24),xrMat('#7a2a2a'),[-1.5,.13,3.9],null,g);
+  B(xrMat('#202020'),-3.9,.55,-5.4,.7,1.1,.6);B(new THREE.MeshBasicMaterial({color:'#ff9a3a'}),-3.58,.5,-5.4,.02,.4,.4);B(xrMat('#202020'),-3.9,2.4,-5.4,.18,2.6,.18);
+  B(warm,1,2.95,-3.6,.4,.12,.4);B(warm,-1.5,2.95,4.2,.4,.12,.4);B(warm,3.3,2.95,1.2,.4,.12,.4);
+  const L=new THREE.Vector3(cx,2.5,cz);S3.glowAt(L,5,0xffc080,.25);
+  CAMP.chalets.push({i,cx,cz,roof,pot})}
+function campCook(i){if(CAMP.cooking)return;CAMP.cooking=1;v3Msg('🍳 Pasta with garden vegetables is bubbling on the stove…',2600);if(AC&&AC.state==='running')vChime([67,71,74]);
+  setTimeout(()=>{CAMP.cooking=0;campServe(i,true)},3000)}
+function campServe(i,mine){CAMP.dinner.add(i);for(const p of CAMP.plates[i]||[])p.visible=true;if(mine){v3Msg('🍽️ Dinner’s ready! Plates for six on the table · take a seat and eat together',3600);if(typeof mpSend==='function'&&typeof MP!=='undefined'&&MP.ok)mpSend('camp',{id:LB.id,op:'dinner',c:i})}}
+function campClear(i){CAMP.dinner.delete(i);for(const p of CAMP.plates[i]||[])p.visible=false;v3Msg('🧽 Dishes done · the kitchen is tidy again',2200);if(typeof mpSend==='function'&&typeof MP!=='undefined'&&MP.ok)mpSend('camp',{id:LB.id,op:'clear',c:i})}
+function campBuild(){if(CAMP.built||!XR.built)return;CAMP.built=true;const S=S3,snow=!!S.sea.snow,wood=xrMat('#785b40'),stone=xrMat('#7a7c74');
+  /* clear the random woodland trees out of the camp ground */
+  const trees=XR.g.children.find(o=>o.isInstancedMesh&&o.count===180+(XR.trunks||[]).length),hit=(x,z)=>x>1318&&x<1386&&z>212&&z<290,M0=new THREE.Matrix4().makeScale(0,0,0),keep=[];
+  (XR.trunks||[]).forEach(([x,z],k)=>{if(hit(x,z)){if(trees)trees.setMatrixAt(180+k,M0)}else keep.push([x,z])});XR.trunks=keep;if(trees)trees.instanceMatrix.needsUpdate=true;
+  /* a wooded hill behind the falls, so the cliff is the end of a slope rather than a free-standing wall */
+  {const P=[],C=[],I=[],nx=40,nz=32,c=new THREE.Color();for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=1319+i*40/nx,z=216+j*28/nz,h=campHill(x,z),st=Math.abs(campHill(x,z+.5)-h)*2;P.push(x,h-.02,z);c.set(snow?'#e8edf2':st>1.1?'#6d6f68':'#4d6a3a');if(!snow&&h<.4)c.set('#5a6a44');c.multiplyScalar(.88+.2*Math.random());C.push(c.r,c.g,c.b)}
+    for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i;I.push(a,a+nx+1,a+1,a+1,a+nx+1,a+nx+2)}const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));hg.setAttribute('color',new THREE.Float32BufferAttribute(C,3));hg.setIndex(I);hg.computeVertexNormals();xrMesh(hg,new THREE.MeshLambertMaterial({vertexColors:true}));
+    XR.walls.push([1327,1352,218.5,236]);
+    /* the old square rock blocks beside the falls are now inside the hill */for(const o of XR.g.children)if(o.isMesh&&o.geometry===S3.boxG&&Math.abs(o.position.z-221)<.01&&Math.abs(o.scale.y-8.5)<.01)o.visible=false;
+    if(trees){const tm=new THREE.InstancedMesh(trees.geometry,trees.material,14),d=new THREE.Object3D();let n=0;for(let k=0;k<60&&n<14;k++){const x=rnd(1324,1356),z=rnd(220,236);if(Math.abs(x-1339)<4&&z<226)continue;const y=campHill(x,z);if(y<2)continue;const h=rnd(12,20);d.position.set(x,y-.3,z);d.scale.set(h*.4,h,h*.4);d.rotation.y=rnd(0,3);d.updateMatrix();tm.setMatrixAt(n++,d.matrix)}tm.count=n;XR.g.add(tm)}
+    for(let k=0;k<18;k++){const x=1323+k*1.9,z=218.6+rnd(0,1.2),r=xrMesh(new THREE.DodecahedronGeometry(1,0),stone,[x,campHill(x,z+1)+.2,z+.6],[rnd(.6,1.2),rnd(.4,.8),rnd(.6,1.1)]);r.rotation.y=k}
+    const top=[];for(let z=232;z>=218.5;z-=1.5)top.push([1339+.8*Math.sin(z),z]);const tw=xrPath(top,1.4,new THREE.MeshStandardMaterial({color:'#4a8288',roughness:.1,metalness:.3}));const tp=tw.geometry.attributes.position;for(let k=0;k<tp.count;k++)tp.setY(k,campHill(tp.getX(k),tp.getZ(k))+.08);tw.geometry.computeVertexNormals()}
+  /* the outflow creek: from the plunge pool round the foot of the hill to the lake, with a footbridge */
+  {const C=[];for(let z=212;z<=xrShore(1325)+4;z+=2)C.push([campOC(z),z]);xrPath(C,2.6,new THREE.MeshStandardMaterial({color:'#3c6a6a',roughness:.12,metalness:.3}));for(let k=0;k<40;k++){const z=rnd(214,280),sd=Math.random()<.5?-1:1;xrMesh(new THREE.DodecahedronGeometry(1,0),stone,[campOC(z)+sd*rnd(1.3,1.8),.08,z],[rnd(.2,.5),rnd(.15,.3),rnd(.2,.5)])}
+    const [bx,bz]=[campOC(CAMP.BR[1]),CAMP.BR[1]];CAMP.BR[0]=bx;for(let k=0;k<13;k++)xrBox(wood,[bx-2.2+k*.37,.16+.12*Math.sin(Math.PI*k/12),bz],[.33,.14,2.2]);for(const sd of[-1,1]){xrBox(wood,[bx,.85,bz+sd*1.05],[4.6,.07,.07]);for(const dx of[-2,0,2])xrBox(wood,[bx+dx,.5,bz+sd*1.05],[.09,.9,.09])}}
+  xrPath([[1330,236],[1336,244],[1346,249]],1.8,xrMat(snow?'#d8dcdd':'#b2a081'));xrPath([[1310,247],[CAMP.BR[0],247],[1334,248]],1.8,xrMat(snow?'#d8dcdd':'#b2a081'));
+  xrSign(1334,242,'Fern Falls Camp','Chalets · campfire · playground · pony rides',Math.PI/2);
+  campChalet(0,1371,232);campChalet(1,1371,250);
+  /* the firepit circle: stone ring, logs, flickering fire and light, log benches all round */
+  {const fx=1352,fz=247;for(let k=0;k<14;k++){const a=k/14*Math.PI*2;const r=xrMesh(new THREE.DodecahedronGeometry(1,0),stone,[fx+Math.cos(a)*1.05,.15,fz+Math.sin(a)*1.05],[.28,.22,.28]);r.rotation.y=k}
+    for(let k=0;k<4;k++){const l=xrMesh(new THREE.CylinderGeometry(.09,.09,1.1,7),xrMat('#3a2616'),[fx,.18,fz],null);l.rotation.set(Math.PI/2,k*.8,0)}
+    const fl=[];for(let k=0;k<5;k++){const m=xrMesh(new THREE.ConeGeometry(.22,.9,7),new THREE.MeshBasicMaterial({color:k%2?'#ffb040':'#ff7020',transparent:true,opacity:.85}),[fx+rnd(-.2,.2),.55,fz+rnd(-.2,.2)],null);fl.push(m)}
+    const light=new THREE.PointLight(0xffa050,6,14,1.6);light.position.set(fx,1.2,fz);XR.g.add(light);const glow=S3.glowAt(new THREE.Vector3(fx,.9,fz),3.2,0xff9040,.7);CAMP.fire={fl,light,glow,fx,fz};
+    for(let k=0;k<4;k++){const a=k/4*Math.PI*2+Math.PI/4,bx=fx+Math.cos(a)*3.3,bz=fz+Math.sin(a)*3.3,b=xrMesh(new THREE.CylinderGeometry(.24,.26,2.2,9),xrMat('#6a4a30'),[bx,.26,bz]);b.rotation.order='YXZ';b.rotation.set(Math.PI/2,-a,0);
+      for(const o of[-.55,.55]){const sx=bx-Math.sin(a)*o,sz=bz+Math.cos(a)*o,ry=Math.atan2(fx-sx,fz-sz);campAct('log'+k+o,sx+Math.cos(a)*.6,sz+Math.sin(a)*.6,'🔥 Sit by the fire',()=>campSit(sx,sz,ry,.45,{fire:1}),.7)}}
+    campAct('smores',fx-1.8,fz,'🍡 Toast marshmallows',()=>{const r=Math.random();v3Msg(r<.6?'🍡 Golden brown and gooey · squished into a s’more. Perfect!':r<.85?'🍡 A little toasty · still delicious':'🔥 Whoops, it caught fire! Blow it out and try again',3400);if(AC&&AC.state==='running')vChime(r<.85?[72,76,79]:[60,58])},1.6);
+    campAct('song',fx+1.8,fz,'🎸 Sing a campfire song',()=>{v3Msg(pick3(['🎶 “Home on the range…” · everyone joins the chorus','🎶 Rounds of “Row, Row, Row Your Boat” · the kids win','🎶 A slow guitar song while the fire crackles']),3800);if(AC&&AC.state==='running')vChime([67,72,76,79,76,72])},1.6)}
+  /* playground: swings, slide, seesaw, sandbox, climbing frame */
+  {const px=1337,pz=264,sand=xrMat(snow?'#e8ecf0':'#d9c49a'),steel=xrMat('#3a5a6a'),red=xrMat('#b8402a'),yel=xrMat('#e0b040');xrMesh(new THREE.PlaneGeometry(20,15),xrMat(snow?'#eef2f6':'#8a6a4a'),[px,.03,pz]).rotation.x=-Math.PI/2;
+    xrSign(px-9,pz-8,'Playground','Swings · slide · seesaw · sandbox',Math.PI/2);
+    /* swings: an A-frame along z, two seats swinging along x */
+    const sx=px-5,sz=pz-3;for(const s of[-1,1])for(const t of[-1,1]){const l=xrMesh(S3.cylG,steel,[sx+t*.7,1.25,sz+s*2],[.05,2.6,.05]);l.rotation.x=0;l.rotation.z=t*.27}xrMesh(S3.cylG,steel,[sx,2.45,sz],[.06,4.2,.06]).rotation.x=Math.PI/2;
+    for(const o of[-.8,.8]){const piv=new THREE.Group();piv.position.set(sx,2.45,sz+o);XR.g.add(piv);for(const e of[-.22,.22])xrMesh(S3.cylG,xrMat('#888'),[0,-.95,e],[.012,1.9,.012],piv);xrBox(red,[0,-1.9,0],[.32,.05,.5],piv);CAMP.swings.push({piv,x:sx,z:sz+o,a:0,on:false});
+      const sw=CAMP.swings[CAMP.swings.length-1];campAct('swing'+o,sx-1.1,sz+o,'🛝 Have a swing',()=>{campSit(sx,sz+o,Math.PI/2,.55,{swing:sw});sw.on=true;v3Msg('🛝 Higher and higher! · move to hop off',2400)},.9)}
+    /* slide: ladder up at the back, chute down to the sand */
+    const lx=px+2,lz=pz-4;for(const e of[-.3,.3])xrMesh(S3.cylG,steel,[lx+1.6,.9,lz+e],[.04,1.8,.04]);for(let k=0;k<5;k++)xrMesh(S3.cylG,steel,[lx+1.6,.3+k*.35,lz],[.025,.6,.025]).rotation.x=Math.PI/2;xrBox(yel,[lx+1.6,1.8,lz],[.8,.08,.8]);
+    const ch=xrBox(yel,[lx,.95,lz],[3.6,.06,.62]);ch.rotation.z=.47;for(const e of[-.32,.32]){const s=xrBox(yel,[lx,1.08,lz+e],[3.6,.22,.04]);s.rotation.z=.47}
+    campAct('slide',lx+2.2,lz,'🛝 Go down the slide',()=>{if(V3.mode!=='walk')return;campSit(lx+1.6,lz,-Math.PI/2,1.86,{slide:1});CAMP.anim={k:'slide',t0:V3T,x0:lx+1.6,x1:lx-1.7,z:lz}},1.1);
+    /* seesaw */
+    const ssx=px+5,ssz=pz+3,plank=new THREE.Group();plank.position.set(ssx,.55,ssz);XR.g.add(plank);xrBox(red,[0,0,0],[4,.08,.32],plank);for(const e of[-1.7,1.7]){xrBox(yel,[e,.3,0],[.06,.5,.06],plank)}xrBox(steel,[ssx,.28,ssz],[.3,.55,.4]);CAMP.seesaw={plank,x:ssx,z:ssz};
+    for(const e of[-1.8,1.8])campAct('seesaw'+e,ssx+e,ssz+.9,'⚖️ Ride the seesaw',()=>{campSit(ssx+e,ssz,e<0?Math.PI/2:-Math.PI/2,.62,{seesaw:e});v3Msg('⚖️ Up and down · move to hop off',2200)},1);
+    /* sandbox with castles to build */
+    for(const [a,b,c,d] of[[0,-1.8,3.8,.15],[0,1.8,3.8,.15],[-1.8,0,.15,3.8],[1.8,0,.15,3.8]])xrBox(xrMat('#8a6a44'),[px-4+a,.15,pz+4+b],[c,.3,d]);xrMesh(new THREE.PlaneGeometry(3.5,3.5),sand,[px-4,.1,pz+4]).rotation.x=-Math.PI/2;xrMesh(new THREE.CylinderGeometry(.12,.1,.18,10),red,[px-3,.2,pz+3.2]);
+    campAct('castle',px-4,pz+2,'🏰 Build a sandcastle',()=>{if(CAMP.castles>=6){v3Msg('🏰 The sandbox is full of castles · what a kingdom!',2400);return}const k=CAMP.castles++,c=new THREE.Group();c.position.set(px-5+(k%3)*1,.1,pz+3.5+Math.floor(k/3)*1);XR.g.add(c);xrMesh(new THREE.CylinderGeometry(.22,.26,.3,8),sand,[0,.15,0],null,c);for(const [a,b] of[[-.18,-.18],[.18,-.18],[-.18,.18],[.18,.18]])xrMesh(new THREE.CylinderGeometry(.07,.08,.42,6),sand,[a,.21,b],null,c);xrMesh(new THREE.ConeGeometry(.08,.12,6),red,[0,.36,0],null,c);v3Msg(pick3(['🏰 A fine sandcastle with four towers!','🏰 Moat, towers and a little red flag','🏰 Your best castle yet']),2400)},1.4);
+    /* climbing frame */
+    for(let a=0;a<3;a++)for(let b=0;b<3;b++)xrMesh(S3.cylG,steel,[px+3+a*.8,.8,pz+5+b*.8],[.035,1.6,.035]);for(let y=1;y<=3;y++)for(let a=0;a<3;a++){xrMesh(S3.cylG,steel,[px+3.8,y*.5,pz+5+a*.8],[.03,1.6,.03]).rotation.z=Math.PI/2;xrMesh(S3.cylG,steel,[px+3+a*.8,y*.5,pz+5.8],[.03,1.6,.03]).rotation.x=Math.PI/2}
+    campAct('climb',px+2.2,pz+5.8,'🧗 Climb the jungle gym',()=>v3Msg('🧗 Up to the top bar · you can see the whole camp from here!',2600),1.3)}
+  /* pony paddock: two small ponies for rides, a low fence with an open gate */
+  {const qx=1360,qz=271;for(const [a,b,c,d] of[[-7,0,.1,12],[7,0,.1,12],[0,-6,14,.1],[0,6,14,.1]])for(const y of[.4,.8]){if(b===-6&&y)xrBox(wood,[qx-4.5,y,qz-6],[5,.07,.07]),xrBox(wood,[qx+4.5,y,qz-6],[5,.07,.07]);else xrBox(wood,[qx+a,y,qz+b],[Math.max(c,.07),.07,Math.max(d,.07)])}
+    for(const [a,b] of[[-7,-6],[7,-6],[-7,6],[7,6],[-2,-6],[2,-6]])xrBox(wood,[qx+a,.5,qz+b],[.12,1,.12]);xrSign(qx-2,qz-7.2,'Pony rides','Gentle ponies for little riders',Math.PI/2);
+    for(const [k,col,lab] of[[0,'#b07a4a','🐴 Ride Buttercup the pony'],[1,'#e8e0d0','🐴 Ride Snowdrop the pony']]){const r=xrHorse(col);r.g.scale.setScalar(.66);r.seat=1.88*.66;r.kind='horse';r.pony=true;xrParkRide(r,qx-2.5+k*5,qz+1,lab)}}
+  /* by the water: chairs facing the lake, and a hammock between two trees */
+  for(let k=0;k<4;k++){const x=1371+k*3,z=xrShore(x)-5,c=new THREE.Group();c.position.set(x,0,z);XR.g.add(c);const m=xrMat(['#c8402a','#2e6a8a','#e0b040','#3e7a4a'][k]);xrBox(m,[0,.38,0],[.62,.06,.62],c);const bk=xrBox(m,[0,.75,.32],[.62,.7,.06],c);bk.rotation.x=-.35;for(const s of[-.33,.33])xrBox(m,[s,.55,0],[.06,.06,.7],c);campAct('lake'+k,x,z-.9,'🪑 Sit by the lake',()=>campSit(x,z,0,.42),.9)}
+  {const hx=1380,z0=262,z1=268;for(const z of[z0,z1]){xrMesh(new THREE.CylinderGeometry(.25,.3,6,8),xrMat('#5a4632'),[hx,3,z]);xrMesh(new THREE.ConeGeometry(2,6,8),xrMat(snow?'#cfdad2':'#2f5a34'),[hx,7,z])}const net=xrMesh(new THREE.CylinderGeometry(.55,.55,5.2,12,1,true,0,Math.PI),new THREE.MeshLambertMaterial({color:'#d8c49a',side:THREE.DoubleSide}),[hx,1.4,(z0+z1)/2]);net.rotation.set(Math.PI/2,0,Math.PI);
+    campAct('hammock',hx-1,(z0+z1)/2,'🌿 Relax in the hammock',()=>campLie(hx,z0+1.2,0,1,.95,[hx-1.2,(z0+z1)/2],false,'🌿 Swaying gently in the hammock · walk to get up'),1.3)}
+  /* carved-animal hunt: six little wooden animals hidden round the camp */
+  {const W=xrMat('#a0703f'),Dk=xrMat('#3a2616'),spots=[['🦉','owl',1349,256],['🦊','fox',1364,241],['🐻','bear',1330,251],['🦌','deer',1378,259],['🐰','rabbit',1342,272],['🦝','raccoon',1360,240]];
+    try{for(const k of JSON.parse(localStorage.getItem('campHunt170')||'[]'))CAMP.found.add(k)}catch(e){}
+    for(const [em,n,x,z] of spots){const a=new THREE.Group();a.position.set(x,0,z);XR.g.add(a);xrMesh(S3.sphG,W,[0,.22,0],[.16,.2,.14],a);xrMesh(S3.sphG,W,[0,.48,.03],[.12,.12,.11],a);for(const s of[-1,1]){xrMesh(new THREE.ConeGeometry(.04,.1,5),W,[s*.07,.6,.03],null,a);xrMesh(S3.sphG,Dk,[s*.04,.5,.13],[.018,.018,.018],a)}xrBox(xrMat('#6a4a30'),[0,.02,0],[.4,.04,.4],a);
+      campAct('hunt'+n,x,z,em+' A carved wooden '+n,()=>{const first=!CAMP.found.has(n);CAMP.found.add(n);try{localStorage.setItem('campHunt170',JSON.stringify([...CAMP.found]))}catch(e){}if(CAMP.found.size===6&&first){v3Msg('🏅 Junior Ranger! You found all six carved animals',4200);if(AC&&AC.state==='running')vChime([72,76,79,84,88])}else v3Msg(em+(first?' You found the '+n+'! ':' The '+n+' again · ')+CAMP.found.size+' of 6 carved animals',2600)},1.1)}}}
+/* poses at the camp: eat when dinner is served, sleep and change pose in the beds, nap on the couch */
+{const pa=hsPoseAct;hsPoseAct=function(){const po=V3.pose;if(!po||!po.camp)return pa.apply(this,arguments);if(!po.act){const s=po.s||{},c=po.camp,more=[];
+  if(c.table!=null&&CAMP.dinner.has(c.table))more.push({lab:'🍴 Eat dinner together',go:()=>v3Msg(pick3(['🍝 Pasta with garden vegetables · everyone wants seconds','🥗 Passing the bowl round the table · laughter and stories','🍰 And now: berry crumble for dessert!']),3000)},{lab:'🧽 Clear the table',go:()=>{hsStand();campClear(c.table)}});
+  if(s.bed){more.push({lab:'😴 Go to sleep',go:hsSleep},{lab:'🔄 Change pose',go:()=>{po.lp=((po.lp|0)+1)%4;if(typeof mpPos==='function'&&MP.ok)mpPos(true)}})}else if(po.k==='lie')more.push({lab:'😴 Take a nap',go:hsSleep});
+  if(c.fire)more.push({lab:'🍡 Toast a marshmallow',go:()=>v3Msg('🍡 Golden brown and gooey · perfect!',2400)});
+  po.act={id:'stand',lab:'🧍 Stand up',p:V3.pos,r:99,go:hsStand,more}}return po.act}}
+/* creek and bridge, swings, slide, seesaw, fire and roofs */
+{const cl=xrClamp;xrClamp=function(p){cl.apply(this,arguments);if(!CAMP.built||p.z<212||p.z>xrShore(p.x)+2)return;const d=p.x-campOC(p.z);if(Math.abs(d)<1.6&&!(Math.abs(p.z-CAMP.BR[1])<1.2&&Math.abs(p.x-CAMP.BR[0])<2.6))p.x=campOC(p.z)+(Math.sign(d)||1)*1.6}}
+{const up=xrUpdate;xrUpdate=function(dt,T){up.apply(this,arguments);if(!CAMP.built)return;const f=CAMP.fire,P=V3.pos;
+  if(f){for(let k=0;k<f.fl.length;k++){const m=f.fl[k];m.scale.set(1+.15*Math.sin(T*9+k),.8+.35*Math.abs(Math.sin(T*6.3+k*1.7)),1+.15*Math.cos(T*8+k))}f.light.intensity=5+1.5*Math.sin(T*11)+Math.sin(T*23)*.6}
+  for(const c of CAMP.chalets)c.roof.visible=!(Math.abs(P.x-c.cx)<4.6&&Math.abs(P.z-c.cz)<6.1);
+  const po=V3.pose;for(const s of CAMP.swings){if(s.on&&(!po||!po.camp||po.camp.swing!==s))s.on=false;s.a+=((s.on?.55*Math.sin(T*2.1):0)-s.a)*Math.min(1,dt*(s.on?6:1.5));s.piv.rotation.z=s.a;if(s.on&&po){const k=(meAv().k||1);po.ax=s.x+Math.sin(s.a)*1.9;po.ay=2.45-Math.cos(s.a)*1.9+.05-.9*k+.04;po.az=s.z}}
+  if(CAMP.seesaw){const on=po&&po.camp&&po.camp.seesaw!=null,a=on?.22*Math.sin(T*1.6):0;CAMP.seesaw.plank.rotation.z+=(a-CAMP.seesaw.plank.rotation.z)*Math.min(1,dt*4);if(on){const e=po.camp.seesaw,k=meAv().k||1;po.ay=.62+Math.sin(CAMP.seesaw.plank.rotation.z)*e-.9*k+.04}}
+  const A=CAMP.anim;if(A&&A.k==='slide'){if(!po||!po.camp||!po.camp.slide){CAMP.anim=null}else{const u=Math.min(1,(V3T-A.t0)/1.3),k=meAv().k||1;po.ax=A.x0+(A.x1-A.x0)*u;po.ay=1.86-1.6*u-.9*k+.04;po.cx=po.ax;if(u>=1){CAMP.anim=null;V3.pose=null;V3.pos.set(A.x1-.8,0,A.z);V3.near=undefined;v3Msg('🛝 Wheee! · again?',1800)}}}}}
+{const b=xrBuild;xrBuild=function(){const had=XR.built,r=b.apply(this,arguments);if(!had&&XR.built)try{campBuild()}catch(e){console.error('camp',e)}return r}}
+{const on=mpOn;mpOn=function(ev,p){if(ev==='camp'&&p&&p.id!==(typeof LB!=='undefined'&&LB.id)){if(!CAMP.built)return;const i=p.c===1?1:0;if(p.op==='dinner')campServe(i,false);else if(p.op==='clear'){CAMP.dinner.delete(i);for(const q of CAMP.plates[i]||[])q.visible=false}return}return on.apply(this,arguments)}}
 </script></body></html>
