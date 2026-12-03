@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <script>/* v152: no more hard refresh. GitHub Pages serves every file with a 10-minute browser cache and can't set headers, so: each release has a BUILD number, every rig/ and tex/ download carries ?v=BUILD (a new release can't reuse old models), and at start and whenever the tab comes back the page checks version.json (never cached); if a newer release is out it reloads itself (at start) or offers a reload (mid-game) */
-const BUILD='162'; const UI_PREVIEW=false;
+const BUILD='163'; const UI_PREVIEW=false;
 (function w(){if(window.THREE&&THREE.DefaultLoadingManager)THREE.DefaultLoadingManager.setURLModifier(u=>/^(rig|tex)\//.test(u)&&!/[?]v=/.test(u)?u+'?v='+BUILD:u);else setTimeout(w,30)})();
 function verCheck(boot){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;if(boot||!(window.V3&&V3.on)){location.replace(location.pathname+'?v='+j.v+location.hash);return}if(typeof toast==='function')toast('A new version of the village is out: reload the page to get it')}).catch(()=>{})}
 verCheck(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck(false)});
@@ -2928,7 +2928,7 @@ function v3Frame(now){if(!V3.on)return;requestAnimationFrame(v3Frame);const S=S3
     const sp=p.sp*1.05*dt,np={x:g.position.x+dx/d*sp,z:g.position.z+dz/d*sp};walkClamp(np);if(Math.hypot(np.x-g.position.x,np.z-g.position.z)<sp*.3)p.tgt=randSpot();g.position.x=np.x;g.position.z=np.z;
     const want=Math.atan2(dx,dz),dy=((want-g.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;g.rotation.y+=dy*Math.min(1,dt*4);p.mv=true;animPerson(p,dt,true,T);
     if(V3.mode==='walk'&&!p.greet&&Math.abs(g.position.x-P.x)<2.2&&Math.abs(g.position.z-P.z)<2.2&&p.g.scale.x>.8){p.greet=1;if(Math.random()<.55&&(!BUB||BUB.t<T))v3Say(p,pick3(who?['Merry Christmas, '+who+'!','Evening, '+who+'!','Happy holidays!','Merry Christmas!']:['Merry Christmas!','Good evening!','Happy holidays!']))}}
-  for(const p of PEOPLE)if(p.idle){animPerson(p,dt,false,T);if(p.sing)p.g.rotation.z=Math.sin(T*2+p.ph)*.03}
+  for(const p of PEOPLE)if(p.idle){animPerson(p,dt,false,T);if(p.sing)p.g.rotation.z=Math.sin(T*2+p.ph)*.03}vendRig(dt);
   /* particles */
   const sa=S.smokeP.geometry.attributes.position.array;S.smoke.forEach((c,i)=>{for(let j=0;j<5;j++){const u=(T*.12+j/5+i*.37)%1,o=(i*5+j)*3;sa[o]=c.x+u*2.2+Math.sin(u*6+i)*.4;sa[o+1]=c.y+u*7;sa[o+2]=c.z+Math.cos(u*5+i)*.4}});S.smokeP.geometry.attributes.position.needsUpdate=true;
   const ta=S.steamP.geometry.attributes.position.array;S.steam.forEach((c,i)=>{for(let j=0;j<4;j++){const u=(T*.5+j/4+i*.3)%1,o=(i*4+j)*3;ta[o]=c.x+Math.sin(u*7+i)*.08;ta[o+1]=c.y+u*.9;ta[o+2]=c.z+Math.cos(u*5)*.08}});S.steamP.geometry.attributes.position.needsUpdate=true;
@@ -16356,6 +16356,21 @@ function rgFem(po){const m=RG.g,B=RG.fb||(RG.fb={});const b=n=>B[n]||(B[n]=m.get
   rot('thigh_l',Z,-.09*s-.07*W);rot('thigh_r',Z,-.09*s+.07*W);rot('upperarm_l',Z,-.08*W);rot('upperarm_r',Z,.08*W);
   const pel=b('pelvis');if(pel){m.updateMatrixWorld(true);const a=pel.parent.worldToLocal(pel.getWorldPosition(new THREE.Vector3())),q=m.localToWorld(m.worldToLocal(pel.getWorldPosition(new THREE.Vector3())).addScaledVector(X,.025*s));pel.position.add(pel.parent.worldToLocal(q).sub(a))}}
 /* v144: guests and other players as their own Rocketbox character (their own GLB per player, so nobody's look is shared or swapped) */
+/* v163: stall sellers are real people: the players' Rocketbox characters in winter coats, one GLB per look shared by clones; the old figure stays as the hidden anchor the stall schedule moves */
+const VEND={v:['m2_leather','8_lbrown_c','m7_denim','15_black_c','m8_own','m20_leather'],g:{},n:0};
+function vendMk(p,g){const m=SkeletonUtils.clone(g.scene);m.traverse(o=>{if(o.isMesh)rbMat(o)});const mx=new THREE.AnimationMixer(m),c=g.animations.find(a=>a.name==='Idle');if(c)mx.clipAction(c).play();mx.update(Math.random()*5);m.scale.setScalar(p.rv[0]==='m'?1:1.047);m.visible=false;S3.scene.add(m);p.rg=m;p.rmx=mx}
+/* v163: a seller you walk up to turns toward you (within reach of the counter) and waves once; VEND.w = right-arm bone turns at the top of the wave */
+VEND.w=[['Bip01_R_UpperArm','y',1.2],['Bip01_R_UpperArm','x',1.5],['Bip01_R_Forearm','z',-1.6]];
+function vendHi(p,m,W,dt){const P=V3.pos,F=new THREE.Vector3(0,0,1).applyQuaternion(m.quaternion),dx=P.x-W.x,dz=P.z-W.z,d=Math.hypot(dx,dz),near=V3.mode==='walk'&&d<4.5;
+  const off=near?Math.max(-1.2,Math.min(1.2,((Math.atan2(dx,dz)-Math.atan2(F.x,F.z)+Math.PI*3)%(Math.PI*2))-Math.PI)):0;p.ry=(p.ry||0)+(off-(p.ry||0))*Math.min(1,dt*3);m.rotateY(p.ry);
+  if(near&&!p.hi){p.hi=1;p.wt=V3T+.5;if(!BUB||BUB.t<V3T)v3Say(p,pick3(['Hello!','Hi there!','Welcome!','Good to see you!']))}if(d>7)p.hi=0;
+  const u=(V3T-(p.wt||-9))/2.2;if(u<0||u>1)return;const e=Math.sin(Math.PI*u)**.5;
+  for(const[n,a,v]of VEND.w){const b=m.getObjectByName(n);if(b)b.rotation[a]+=v*e}const f=m.getObjectByName('Bip01_R_Forearm');if(f)f.rotation.z+=Math.sin(V3T*9)*.3*e}
+function vendRig(dt){const P=S3.cam.position,W=new THREE.Vector3();for(const p of PEOPLE){if(!p.stall)continue;
+  if(!p.rv){const v=p.rv=VEND.v[VEND.n++%VEND.v.length];if(!VEND.g[v]){VEND.g[v]=[];rigLibs();new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('rig/rb'+v+'.glb',g=>{rbInPlace(g.animations);const L=VEND.g[v];VEND.g[v]=g;for(const q of L)vendMk(q,g)},undefined,e=>console.error('seller rig',e))}
+    if(Array.isArray(VEND.g[v]))VEND.g[v].push(p);else vendMk(p,VEND.g[v])}
+  const m=p.rg;if(!m)continue;for(const c of p.g.children)c.visible=false;p.g.getWorldPosition(W);
+  m.visible=!p.away&&p.g.parent.visible&&Math.hypot(W.x-P.x,W.z-P.z)<45;if(!m.visible)continue;m.position.copy(W);p.g.getWorldQuaternion(m.quaternion);p.rmx.update(dt);vendHi(p,m,W,dt)}}
 function rbPeer(q,dt){const a=q.av,v=q.lk&&a&&a.g.visible&&(q.pl==='town'||q.pl==='boat')&&!q.dg&&!q.dc?rbVar(q.lk):''
 if(q.rgv!==v){if(q.rg&&q.rg.parent)q.rg.parent.remove(q.rg)
 q.rg=null;q.rmx=null;q.rgv=v;q.rgOk=false
