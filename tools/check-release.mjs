@@ -6,7 +6,7 @@ const V=process.env.V||'161';
 const browser=await chromium.launch({args:['--use-angle=metal','--ignore-gpu-blocklist']});const results=[];
 async function check(name,fn){await fn();results.push(name);console.log('PASS',name)}
 try{
- const ctx=await browser.newContext({viewport:{width:1440,height:900}});await ctx.route('**/rest/v1/**',r=>r.abort());await ctx.route('**/version.json*',r=>r.fulfill({json:{v:V}}));const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(String(e)));
+ const ctx=await browser.newContext({viewport:{width:1440,height:900}});await ctx.route('**/rest/v1/**',r=>r.abort());await ctx.addInitScript(()=>addEventListener('load',()=>{auGate(false);AU.ready=true}));await ctx.route('**/version.json*',r=>r.fulfill({json:{v:V}}));const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(String(e)));
  await p.goto(base+'?date=2026-12-28&time=13:00');await p.locator('#welcome158').waitFor();
  await check('Production build is v'+V+' with no test wallet banner',async()=>{assert.equal(await p.evaluate(()=>BUILD),V);assert.equal(await p.evaluate(()=>UI_PREVIEW),false);assert.equal(await p.locator('#previewBadge').count(),0)});
  await p.locator('#welcome158 .welcomeDone').click();
