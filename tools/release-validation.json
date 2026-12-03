@@ -1,0 +1,17 @@
+{
+  "outcome": "passed",
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    "Production build is v158 with no test wallet banner",
+    "Standalone photo, three drawers and Your Christmas remain available",
+    "Production reload preserves 36 Specials and all stored stars",
+    "Production photo exports portrait, wide and optional stats",
+    "Production Visit & Share has bounded empty-state and no preview notice",
+    "Production phone Photo button is clickable and full-room export restores layout",
+    "Production Old Town controls and five treat labels remain available",
+    "Production UI raises no JavaScript errors",
+    "Normal browsers retain the sign-in gate"
+  ]
+}
