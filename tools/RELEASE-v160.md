@@ -1,0 +1,13 @@
+# v160 — ESC confirmation and character texture/neck audit
+
+Prepared on preview/v160-character-escape; no push or live deployment. Includes the pending v159 window fix. GitHub Pages is still approved v158. User approval remains required before publishing.
+
+ESC in Old Town offers Stay in Old Town / Return to decorating. Stay has initial focus, ESC cancels, held movement is cleared, and camera drawers retain first dismissal priority. Existing map/conversation/pointer-release handling remains. Only the explicit return action calls v3Close.
+
+Character audit: both adult female models, five hair colors, four bare outfit styles. The overlapping head/tank neckline is cut at 1.48 m and replaced with a bridged skin surface on the original rig. Skin masks use UV islands plus rest-space guards to protect hair and facial features. Head/torso color and baked collar normal relief are corrected. Painted hair-shadow color steps are removed at the join, and the six external outfit atlases receive the same correction. Lace cup UVs use breast tangent planes. Hair cards receive the same warm material fill as the opaque hair sheet. No general body proportion enlargement.
+
+21 checks passed: 7 ESC keyboard/dialog checks and 14 structural asset checks (10 rebuilt female assets, 4 unchanged male swim assets). Checked finite UVs/normals, normalized weights, triangle indices, four animations, garment materials and the shared head/torso mesh. 24 studio renders cover both women × four outfits × idle/walk/sit, with no script errors. Final lingerie renders repeated after color refinement. These renders use the actual game asset/material functions at identical camera, pose and lighting. They are not generated images. Single comparison: workspace/character-audit/before-after.png (1800×850).
+
+Physical phone performance, native browser pointer-lock Escape behavior and live multiplayer have not been tested for v160. Rebuilt assets are about 2.9 MB instead of 2.2 MB, roughly 0.7 MB more for a cold character load. The old faint horizontal hair-sheet transition can still be visible on the back of the hair; it is outside the repaired skin/neck area.
+
+Source and reproduction: tools/character-assets/README.md. Existing workspace/rig sources were copied and patched in workspace/character-audit/pipeline, not overwritten. Original GLBs/maps are preserved in character-audit/baseline-rig. Raw final outputs are bridge8.glb and bridge15.glb; obsolete experiments in character-audit are not release assets. No account or database writes were made. Preview keeps the separate practice wallet; release must use build-preview.py --release and the v158 production worktree procedure.
