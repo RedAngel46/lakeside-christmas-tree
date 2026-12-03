@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <script>/* v152: no more hard refresh. GitHub Pages serves every file with a 10-minute browser cache and can't set headers, so: each release has a BUILD number, every rig/ and tex/ download carries ?v=BUILD (a new release can't reuse old models), and at start and whenever the tab comes back the page checks version.json (never cached); if a newer release is out it reloads itself (at start) or offers a reload (mid-game) */
-const BUILD='173'; const UI_PREVIEW=false;
+const BUILD='174'; const UI_PREVIEW=false;
 (function w(){if(window.THREE&&THREE.DefaultLoadingManager)THREE.DefaultLoadingManager.setURLModifier(u=>/^(rig|tex)\//.test(u)&&!/[?]v=/.test(u)?u+'?v='+BUILD:u);else setTimeout(w,30)})();
 function verCheck(boot){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;if(boot||!(window.V3&&V3.on)){location.replace(location.pathname+'?v='+j.v+location.hash);return}if(typeof toast==='function')toast('A new version of the village is out: reload the page to get it')}).catch(()=>{})}
 verCheck(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck(false)});
@@ -4430,7 +4430,7 @@ function mpTopic(){return LB.on&&LB.id?'realtime:lake-'+(LB.lobby||LB_SQ):null}
 function mpConnect(){const t=mpTopic();if(!t){if(MP.ws||MP.topic)mpClose();return}if(MP.ws&&MP.topic===t)return;if(MP.ws)mpClose();if(Date.now()<MP.next)return;
   MP.topic=t;let ws;try{ws=new WebSocket(LB.url.replace('https://','wss://').replace('/rest/v1/players','/realtime/v1/websocket')+'?apikey='+LB.key+'&vsn=1.0.0')}catch(_){MP.topic=null;MP.next=Date.now()+15e3;return}
   MP.ws=ws;MP.ok=false;
-  ws.onopen=()=>{MP.jr=String(++MP.ref);ws.send(JSON.stringify({topic:t,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false},access_token:LB.key},ref:MP.jr,join_ref:MP.jr}))};
+  ws.onopen=()=>{MP.jr=String(++MP.ref);ws.send(JSON.stringify({topic:t,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},private:true},access_token:AU.s?AU.s.access_token:LB.key}/* v174: private channel, only signed-in players (Supabase realtime.messages policy) */,ref:MP.jr,join_ref:MP.jr}))};
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.topic!==t||MP.ws!==ws)return;
     if(m.event==='phx_reply'&&m.ref===MP.jr){MP.ok=!!(m.payload&&m.payload.status==='ok');if(MP.ok){MP.retry=0;mpSend('hi',{id:LB.id});mpPos(true);mpHistory()}}
     else if(m.event==='broadcast'&&m.payload)mpOn(m.payload.event,m.payload.payload||{});
@@ -5627,14 +5627,14 @@ function srActs(){for(const a of SR.acts){const i=ACTS.indexOf(a);if(i>=0)ACTS.s
   if(SR.mine!=null){const i=ACTS.findIndex(a=>a.id==='home');if(i>=0){SR.oldHome=ACTS[i];ACTS.splice(i,1)}const d=srLot(SR.mine);S3.homeOut=new THREE.Vector3(d.fx,0,d.fz)}}
 function srOn(pid){return !!(pid&&typeof MP!=='undefined'&&MP.ok&&MP.peers&&MP.peers.has(pid))}
 function srEnter(){HS.plot=null;HS.owner=null;HS.ownerN=null;hsEnter()}
-function srRing(r){if(!srOn(r.player)){v3Msg('🏠 '+poss(r.name||'Their')+' home · nobody’s in right now',2600);return}mpSend('srring',{id:LB.id,n:who,to:r.player});v3Msg('🔔 Ding-dong · waiting for '+(r.name||'them')+' to open the door',3200);if(AC&&AC.state==='running')vChime([79,76])}
+function srRing(r){if(!srOn(r.player)){v3Msg('🏠 '+poss(r.name||'Their')+' home · nobody’s in right now',2600);return}SR.rang=r.player;mpSend('srring',{id:LB.id,n:who,to:r.player});v3Msg('🔔 Ding-dong · waiting for '+(r.name||'them')+' to open the door',3200);if(AC&&AC.state==='running')vChime([79,76])}
 /* someone at your door: let them in (they come into your house) */
 function srRung(p){const n=String(p.n||'A friend').slice(0,24);let el=document.getElementById('hsInv');if(!el){hsInvited({id:p.id,n,o:LB.id,on:who});el=document.getElementById('hsInv')}
   el.innerHTML='';const t=document.createElement('span');t.textContent='🔔 '+n+' is at your front door';el.appendChild(t);
   const go=document.createElement('button');go.textContent='Let them in';go.style.cssText='border:0;border-radius:999px;padding:7px 14px;font:700 13px system-ui;background:linear-gradient(#e8c66e,#b8862a);color:#1a1208;cursor:pointer';
   const no=document.createElement('button');no.textContent='Not now';no.style.cssText='border:0;border-radius:999px;padding:7px 12px;font:600 13px system-ui;background:rgba(255,255,255,.12);color:#f3ead8;cursor:pointer';
   go.onclick=()=>{el.style.display='none';mpSend('srlet',{id:LB.id,n:who,to:p.id,o:LB.id,on:who})};no.onclick=()=>{el.style.display='none';mpSend('srno',{id:LB.id,n:who,to:p.id})};el.appendChild(go);el.appendChild(no);el.style.display='flex';clearTimeout(HS.invT);HS.invT=setTimeout(()=>{el.style.display='none'},25000);if(AC&&AC.state==='running')vChime([79,76,79])}
-{const _m=mpOn;mpOn=function(ev,p){if(ev==='srring'||ev==='srlet'||ev==='srno'){if(!p||p.to!==LB.id||p.id===LB.id)return;if(ev==='srring')srRung(p);else if(ev==='srlet')hsJoin(String(p.o),String(p.on||p.n||'').slice(0,24));else v3Msg('🚪 '+String(p.n||'They').slice(0,24)+' can’t open the door right now',2800);return}return _m.apply(this,arguments)}}
+{const _m=mpOn;mpOn=function(ev,p){if(ev==='srring'||ev==='srlet'||ev==='srno'){if(!p||p.to!==LB.id||p.id===LB.id)return;if(ev==='srring')srRung(p);else if(ev==='srlet'){if(p.id===SR.rang)hsJoin(String(p.o),String(p.on||p.n||'').slice(0,24))/* only the door you rang can let you in */}else v3Msg('🚪 '+String(p.n||'They').slice(0,24)+' can’t open the door right now',2800);return}return _m.apply(this,arguments)}}
 /* leaving a friend's house puts you on their doorstep, your own house on yours */
 {const _l=hsLeave;hsLeave=function(quiet){const o=HS.owner,keep=S3.homeOut;if(V3.inH&&!quiet&&!HS.plot){let d=null;if(o){for(const h of SR.hs.values())if(h.r.player===o)d=h.d}else if(SR.mine!=null)d=srLot(SR.mine);
     if(d){S3.homeOut=new THREE.Vector3(d.fx,0,d.fz);const r=_l.apply(this,arguments);setTimeout(()=>{if(!V3.inH){V3.yaw=d.side==='n'?Math.PI:0}if(!o||SR.mine==null)return;S3.homeOut=keep},1400);return r}}return _l.apply(this,arguments)}}
@@ -8107,7 +8107,7 @@ function auEmail(v){v=String(v||'').trim().toLowerCase();return v.includes('@')?
 function auShown(){const e=AU.s&&AU.s.user&&AU.s.user.email||'';return e.endsWith(AU.dom)?e.slice(0,-AU.dom.length):e}
 async function auCall(path,body,tok){const r=await fetch(AU_URL+'/auth/v1/'+path,{method:tok?'PUT':'POST',headers:{apikey:LB.key,'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:JSON.stringify(body)});
   let j=null;try{j=await r.json()}catch(_){}if(!r.ok){const m=(j&&(j.msg||j.error_description||j.message))||'Something went wrong';throw new Error(/Database error saving/.test(m)?'That invite code isn’t valid (or was already used)':/Invalid login/.test(m)?'Wrong email/username or password':/already registered/.test(m)?'That email/username is taken · sign in instead':m)}return j}
-function auSet(j){AU.s={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,user:{id:j.user.id,email:j.user.email}};auStore()}
+function auSet(j){AU.s={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,user:{id:j.user.id,email:j.user.email}};auStore();if(typeof MP!=='undefined'&&MP.ok&&MP.ws.readyState===1)MP.ws.send(JSON.stringify({topic:MP.topic,event:'access_token',payload:{access_token:j.access_token},ref:String(++MP.ref),join_ref:MP.jr}))/* keep the private lobby channel open past the hourly token refresh */}
 async function auRefresh(){if(!AU.s)return false;try{auSet(await auCall('token?grant_type=refresh_token',{refresh_token:AU.s.refresh_token}));return true}catch(e){if(navigator.onLine){AU.s=null;auStore()}return false}}
 /* every request to the database goes out as the signed-in player */
 {const _h=lbH;lbH=function(j){const h=_h(j);if(AU.s)h.Authorization='Bearer '+AU.s.access_token;return h}}
@@ -8251,8 +8251,9 @@ setInterval(()=>{if(!isKid())return;const w=document.getElementById('vWal');if(w
 {const _d=hxDress;hxDress=function(L){const o=_d(L);if(isKid()&&L&&L.g!=='f'&&(L.fit==='swim'||L.fit==='bath'))return Object.assign({},o,{co:'#2f5d7c',sl:'short'});return o}}
 /* every message carries the sender's family, so the family can still play together */
 {const _s=mpSend;mpSend=function(ev,p){if(p&&typeof p==='object'&&AU.me){p.fu=famId();if(isKid())p.ch=1}return _s.call(this,ev,p)}}
-const KID_PRIV=new Set(['ask','dga','pinv','fdinv','fdask','fdyes','ring']);
-{const _m=mpOn;mpOn=function(ev,p){if(p&&KID_PRIV.has(ev)&&(isKid()||p.ch)&&(!p.fu||p.fu!==famId()))return;
+const KID_PRIV=new Set(['ask','dga','pinv','fdinv','fdask','fdyes','ring','hinv','cinv','pkinv','dginv','srring']);
+function kidBlocked(p){return!!(p&&(isKid()||p.ch)&&(!p.fu||p.fu!==famId()))}
+{const _m=mpOn;mpOn=function(ev,p){if(KID_PRIV.has(ev)&&kidBlocked(p))return;
   if(ev==='chat'&&isKid()&&!KID_PH.includes(String(p&&p.t||'').trim()))return;return _m.apply(this,arguments)}}
 /* a child's chat box: phrase buttons instead of typing */
 {const _e=mpEl;mpEl=function(){const el=_e.apply(this,arguments);if(isKid()&&!el.dataset.kid){el.dataset.kid=1;const box=el.querySelector('.mpIn');
@@ -16997,7 +16998,7 @@ dateInviteDialog.querySelector('[data-answer="yes"]').onclick=()=>dateAnswer(tru
 {const build=xrBuild;xrBuild=function(){const r=build.apply(this,arguments);dateBuild();return r}}
 {const stand=hsStand;hsStand=function(){const was=V3.pose?.date!=null;const r=stand.apply(this,arguments);if(was){for(const [i,s]of DATE.res)if(s.id===dateId())DATE.res.delete(i);if(MP.ok)mpPos(true);dateUI()}return r}}
 {const send=mpSend;mpSend=function(ev,p){if(ev==='pos'&&V3.pose?.date!=null)p.dseat=V3.pose.date;return send.apply(this,arguments)}}
-{const receive=mpOn;mpOn=function(ev,p){if(ev==='falls'){dateReceive(p);return}const prior=MP.peers.get(p?.id)?.ds;const r=receive.apply(this,arguments);if(ev==='pos'){const q=MP.peers.get(p?.id);if(q){q.ds=null;if([0,1].includes(p.dseat)&&p.ps==='sit'&&p.pl==='town'&&!p.hs){const [x,z]=datePoint(p.dseat);if(Math.hypot(p.x-x,p.z-z)<.15)q.ds=p.dseat}if(prior!=null&&q.ds==null)for(const [i,s]of DATE.res)if(s.id===p.id)DATE.res.delete(i)}}return r}}
+{const receive=mpOn;mpOn=function(ev,p){if(ev==='falls'){if(p?.op==='invite'&&kidBlocked(p))return;dateReceive(p);return}const prior=MP.peers.get(p?.id)?.ds;const r=receive.apply(this,arguments);if(ev==='pos'){const q=MP.peers.get(p?.id);if(q){q.ds=null;if([0,1].includes(p.dseat)&&p.ps==='sit'&&p.pl==='town'&&!p.hs){const [x,z]=datePoint(p.dseat);if(Math.hypot(p.x-x,p.z-z)<.15)q.ds=p.dseat}if(prior!=null&&q.ds==null)for(const [i,s]of DATE.res)if(s.id===p.id)DATE.res.delete(i)}}return r}}
 {const drop=mpDrop;mpDrop=function(id){const q=MP.peers.get(id);q?.rg?.removeFromParent();q?.rmx?.stopAllAction();for(const [i,r]of DATE.res)if(r.id===id)DATE.res.delete(i);if(DATE.invite?.id===id)dateAnswer(false);return drop.apply(this,arguments)}}
 {const close=v3Close;v3Close=function(){if(V3.pose?.date!=null)hsStand();dateCancelPhoto();if(DATE.invite)dateAnswer(false);DATE.pending=null;const r=close.apply(this,arguments);dateUI();dateSound();return r}}
 setInterval(()=>{if(DATE.pending&&performance.now()>DATE.pending.until){DATE.pending=null;dateSay('The seat request timed out · please try again')}if(DATE.invite&&performance.now()>DATE.invite.until)dateAnswer(false);dateUI();dateSound()},200);
