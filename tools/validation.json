@@ -1,18 +1,29 @@
 {
-  "outcome": "passed",
-  "passed": 9,
+  "passed": 20,
   "failed": 0,
   "skipped": 0,
+  "outcome": "passed",
   "results": [
     "Living Room has three labeled drawers",
+    "Welcome has the requested three steps",
     "Decorate opens with original working buttons",
     "Preset dialog opens",
+    "Visit & Share combines name editing and lobby explanation",
+    "Challenge badge toggles and shows next action",
+    "Photo capture restores HUD and exports clean scene pixels",
+    "Optional postcard borders enlarge the export",
+    "Share uses native file sharing and handles cancellation",
+    "Download produces a PNG file",
+    "Escape closes Photo Mode",
     "Old Town camera controls have labels",
     "Purchase deducts $4 and grants one star and cocoa ornament",
     "Repeat purchase charges but never duplicates first-treat star",
     "Insufficient funds grants no purchase",
+    "Loading screen has a progress indicator and holiday tip",
     "No new script errors",
-    "Phone drawer remains within viewport"
+    "Phone drawer remains within viewport",
+    "Dismissed welcome and saved name survive reload",
+    "Old Town photo exports rendered scene pixels and Escape keeps the player in town"
   ],
   "errors": []
 }
