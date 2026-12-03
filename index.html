@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <script>/* v152: no more hard refresh. GitHub Pages serves every file with a 10-minute browser cache and can't set headers, so: each release has a BUILD number, every rig/ and tex/ download carries ?v=BUILD (a new release can't reuse old models), and at start and whenever the tab comes back the page checks version.json (never cached); if a newer release is out it reloads itself (at start) or offers a reload (mid-game) */
-const BUILD='171'; const UI_PREVIEW=false;
+const BUILD='172'; const UI_PREVIEW=false;
 (function w(){if(window.THREE&&THREE.DefaultLoadingManager)THREE.DefaultLoadingManager.setURLModifier(u=>/^(rig|tex)\//.test(u)&&!/[?]v=/.test(u)?u+'?v='+BUILD:u);else setTimeout(w,30)})();
 function verCheck(boot){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;if(boot||!(window.V3&&V3.on)){location.replace(location.pathname+'?v='+j.v+location.hash);return}if(typeof toast==='function')toast('A new version of the village is out: reload the page to get it')}).catch(()=>{})}
 verCheck(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck(false)});
@@ -8192,9 +8192,8 @@ function auGate(msg){let d=document.getElementById('au');if(msg===false){if(d)d.
     '<label>Email or username<input name="em" required autocomplete="username" autocapitalize="off" spellcheck="false"></label>'+
     '<label>Password<input name="pw" type="password" required minlength="'+(join?8:6)+'" autocomplete="'+(join?'new-password':'current-password')+'"></label>'+
     '<p class="auE" role="alert">'+(msg?lbEsc(msg):'')+'</p><button class="pill gold">'+(join?'Join':'Sign in')+'</button>'+
-    '<p class="auS"><a href="#" class="auSw">'+(join?'I already have a login · sign in':'I have an invite code · join')+'</a>'+(join?'':' · <a href="#" class="auFg">Forgot password?</a>')+'</p></form>';
+    '<p class="auS"><a href="#" class="auSw">'+(join?'I already have a login · sign in':'I have an invite code · join')+'</a>'+'</p></form>';
   d.querySelector('.auSw').onclick=e=>{e.preventDefault();d.dataset.m=join?'in':'join';if(join&&inv){history.replaceState(null,'',location.pathname)}auGate()};
-  if(!join)d.querySelector('.auFg').onclick=e=>{e.preventDefault();auForgot()};
   const f=d.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),E=f.querySelector('.auE');b.disabled=true;E.textContent='';
     try{const email=auEmail(f.em.value),password=f.pw.value;
       auSet(join?await auCall('signup',{email,password,data:{invite:f.inv.value.trim().toUpperCase()}}):await auCall('token?grant_type=password',{email,password}));
