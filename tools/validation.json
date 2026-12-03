@@ -1,9 +1,30 @@
 {
-  "passed": 20,
+  "passed": 41,
   "failed": 0,
   "skipped": 0,
   "outcome": "passed",
   "results": [
+    "Returning v157 save retains 36/36 Specials and every saved star",
+    "Photo is a standalone gold button beside Camera & Audio",
+    "Top star counter opens Advent, Challenges and Star rewards",
+    "How to play reopens the dismissed three-step welcome",
+    "Portrait preview keeps the pine and gold greeting and stats",
+    "Wide framing exports more of the room from the same capture",
+    "Hide stats removes the stats footer from preview and exported PNG",
+    "Save photo downloads the current PNG",
+    "Mobile Share is capability-gated and shares the selected output",
+    "Empty lobby discovery stops looking within 2.5 seconds",
+    "Visit & Share card uses the Welcome green and gold palette",
+    "Create lobby copies an honest solo-preview invite without a live write",
+    "Reload preserves progress and does not auto-show Welcome again",
+    "Phone photo controls and save button fit the viewport",
+    "Phone wide framing exports a full landscape room and restores the phone layout",
+    "All five dimmed treat icons show their own hover and tap labels",
+    "No new JavaScript errors",
+    "Release flags disable the test banner and preserve normal auth and release checks",
+    "Lobby results arriving after the timeout remain visible",
+    "Production create copies the invite only after a successful join",
+    "Failed production join does not copy an invite",
     "Living Room has three labeled drawers",
     "Welcome has the requested three steps",
     "Decorate opens with original working buttons",
@@ -24,6 +45,5 @@
     "Phone drawer remains within viewport",
     "Dismissed welcome and saved name survive reload",
     "Old Town photo exports rendered scene pixels and Escape keeps the player in town"
-  ],
-  "errors": []
+  ]
 }

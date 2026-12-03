@@ -11,3 +11,13 @@ body.photoCapture158>:not(#c):not(#vil){visibility:hidden!important}body.photoCa
 /* Transient tips sit below the title and meters instead of covering them. */
 #vMsg{top:184px;max-width:min(540px,calc(100% - 32px));white-space:normal;text-align:center;border-radius:16px;background:rgba(20,35,43,.94);line-height:1.45}
 @media(max-width:700px){#vMsg{top:270px;max-width:calc(100% - 40px);width:max-content}}
+/* The two introduction cards share the same palette. */
+#lob .lbC{background:linear-gradient(145deg,#193a32,#17232b);border:1px solid #d9b45a66;box-shadow:0 24px 100px #0009;border-radius:24px;color:#f8f2e7}
+#lob .lbH h3{font:26px Georgia,serif}#lob h4{color:#e3c782}#lob .lbCp{border-color:#d9b45a66;color:#f3dfa8}#lob .pill.gold{background:#dec27b;color:#162820}
+#bar>#snap .lbl{display:inline}#bar>#snap{white-space:nowrap}
+#modal #photo{transform:none;max-height:62dvh}.photoTools158{max-width:760px}.photoTools158 .photoStats158{display:flex;align-items:center;gap:6px;cursor:pointer}.photoStats158 input{accent-color:#dec27b;width:17px;height:17px}#modal #sharePhoto158{background:#dec27b;color:#162820}
+@media(max-width:700px){#bar>#snap{order:0}#bar>#snap .lbl{font-size:12px}#modal{gap:9px}#modal #photo{max-height:48dvh}.photoTools158{max-width:370px}.photoTools158 select{padding:9px 5px;font-size:12px}.photoTools158 .photoStats158{flex-basis:100%;justify-content:center}#lob .lbH h3{font-size:24px}}
+/* Leave room for both toolbar rows and the season badge on phones. */
+@media(max-width:700px){#title{display:none}#bar{top:10px}#bar>button{max-width:none;flex:none}#who{top:98px}body:not(:has(#vil.show)) #seaB{top:96px;right:10px;left:auto;transform:none;font-size:11px}#vgo{top:132px}#vhs{top:170px}#progress158{top:214px}}
+
+.photoOption158{display:flex;align-items:center;gap:8px}
