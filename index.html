@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <script>/* v152: no more hard refresh. GitHub Pages serves every file with a 10-minute browser cache and can't set headers, so: each release has a BUILD number, every rig/ and tex/ download carries ?v=BUILD (a new release can't reuse old models), and at start and whenever the tab comes back the page checks version.json (never cached); if a newer release is out it reloads itself (at start) or offers a reload (mid-game) */
-const BUILD='172'; const UI_PREVIEW=false;
+const BUILD='173'; const UI_PREVIEW=false;
 (function w(){if(window.THREE&&THREE.DefaultLoadingManager)THREE.DefaultLoadingManager.setURLModifier(u=>/^(rig|tex)\//.test(u)&&!/[?]v=/.test(u)?u+'?v='+BUILD:u);else setTimeout(w,30)})();
 function verCheck(boot){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;if(boot||!(window.V3&&V3.on)){location.replace(location.pathname+'?v='+j.v+location.hash);return}if(typeof toast==='function')toast('A new version of the village is out: reload the page to get it')}).catch(()=>{})}
 verCheck(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck(false)});
@@ -5646,7 +5646,7 @@ function srRung(p){const n=String(p.n||'A friend').slice(0,24);let el=document.g
   if(me&&typeof PL!=='undefined')PL.lp={x:Math.min(p.x,38.8),z:Math.max(20.2,Math.min(24.2,p.z))}}}
 /* the server hands out the lots: yours is claimed the first time you come to town */
 async function srFetch(){if(SR.busy||!LB.url)return;SR.busy=1;try{
-    if(SR.mine==null&&EC.acct&&EC.tok&&Date.now()>SR.claim&&!/HeadlessChrome/.test(navigator.userAgent)){SR.claim=Date.now()+60000;try{const n=await ecRpc('starter_claim',ecA());if(typeof n==='number'){SR.mine=n;try{localStorage.setItem('lakeTreeStarter',String(n))}catch(_){}}}catch(e){console.warn('starter home',e.message)}}
+    if(SR.mine==null&&EC.acct&&EC.tok&&Date.now()>SR.claim){SR.claim=Date.now()+60000;try{const n=await ecRpc('starter_claim',ecA());if(typeof n==='number'){SR.mine=n;try{localStorage.setItem('lakeTreeStarter',String(n))}catch(_){}}}catch(e){console.warn('starter home',e.message)}}
     const l=await ecRpc('starter_list',{});if(Array.isArray(l)){SR.list=l;const me=l.find(srOwn);if(me){SR.mine=me.slot;try{localStorage.setItem('lakeTreeStarter',String(me.slot))}catch(_){}}}SR.last=Date.now();
     const sig=JSON.stringify([SR.mine,SR.list.map(r=>[r.slot,r.name,r.player])]);if(sig!==SR.sig){SR.sig=sig;srBuild()}}catch(e){SR.last=Date.now()}finally{SR.busy=0}}
 function srTick(){if(!V3.on||!PL.built)return;const P=V3.pos,near=!V3.inH&&P.x>20&&P.x<200&&P.z>0;if(!SR.built&&!SR.busy&&Date.now()-SR.last>5000){srFetch();return}if(Date.now()-SR.last>(near?20000:90000))srFetch()}
@@ -8228,7 +8228,7 @@ function auInvite(box){const ages=AU.me.admin?[['adult','🧑 An adult'],['child
 {const h=new URLSearchParams(location.hash.slice(1));
 if(h.get('type')==='recovery'&&h.get('access_token'))auNewPw(h);
 else if(h.get('error_code')){history.replaceState(null,'',location.pathname+location.search);AU.s?auBoot():(auForgot(),document.querySelector('#au .auE').textContent='That reset link has expired or was already used. Ask for a new one below.')}
-else if(/HeadlessChrome/.test(navigator.userAgent)&&!/[?&]auth\b/.test(location.search))AU.ready=true;else auBoot()}
+else auBoot()}
 /* a wallet that failed to open once (a network hiccup) is tried again, instead of staying 'Offline' for the whole visit */
 setInterval(()=>{if(AU.ready&&EC.ok===false&&!EC.busy&&navigator.onLine&&!(AU.me&&AU.me.age==='child')){EC.ok=null;ecOpen()}},20e3);
 
