@@ -1,0 +1,22 @@
+import {chromium} from '/tmp/ml/pw/node_modules/playwright-core/index.mjs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+async function shot(p,path){if(process.argv.includes('--checks-only'))return;const c=await p.context().newCDPSession(p);const r=await c.send('Page.captureScreenshot',{format:'jpeg',quality:85});fs.writeFileSync(path,Buffer.from(r.data,'base64'));await c.detach()}
+const b=await chromium.launch({args:['--use-angle=metal','--ignore-gpu-blocklist']});let passed=0;const errors=[];const results=[];
+async function check(name,fn){await fn();passed++;results.push(name)}
+try{
+for(const variant of (process.argv.includes('--checks-only')?['after']:['before','after'])){console.log('Scene',variant,new Date().toISOString());const c=await b.newContext({viewport:{width:1440,height:900}});await c.route('**/rest/v1/**',r=>r.request().method()==='POST'?r.abort():r.continue());const p=await c.newPage();p.on('pageerror',e=>errors.push(String(e)));await p.goto('http://localhost:8772/'+(variant==='before'?'before.html':'index.html')+'?date=2026-12-28&time=13:00');await p.waitForTimeout(5000);
+if(variant==='after'){await check('Living Room has three labeled drawers',async()=>assert.equal(await p.locator('#bar .hudDrawer').count(),3));await p.evaluate(()=>{prog.got=[];prog.ch=[];prog.vil={t:[],a:[]};refreshSpecials()});await p.locator('#journey button').click();await p.locator('#bar .hudDrawer summary').first().click();await check('Decorate opens with original working buttons',async()=>assert.equal(await p.locator('#presets').isVisible(),true));await p.locator('#presets').click();await check('Preset dialog opens',async()=>assert.equal(await p.locator('#pre.show').count(),1));await p.locator('#pclose').click();await p.keyboard.press('Escape')}
+console.log('Screenshot');await shot(p,`${process.cwd()}/shots/ui158-room-${variant}.jpg`);await p.locator('#vgo').click();for(let i=0;i<70;i++){await p.waitForTimeout(1000);if(await p.evaluate(()=>V3.on&&getComputedStyle(document.getElementById('vLoad')).display==='none'))break}const solo=p.getByText('Play solo');if(await solo.count())await solo.first().click();await p.waitForTimeout(5000);
+await p.evaluate(()=>{const sh=PEOPLE.filter(q=>q.shut)[11].shut;const f=new THREE.Vector3(0,0,6).applyMatrix4(sh.matrixWorld);V3.pos.x=f.x;V3.pos.z=f.z;V3.yaw=sh.rotation.y+Math.PI*1.6;V3.pitch=-.15;V3.tgt=null;V3.path=null});await p.waitForTimeout(2000);console.log('Screenshot');await shot(p,`${process.cwd()}/shots/ui158-town-${variant}.jpg`);
+if(variant==='after'){
+ await p.locator('#vSide summary').click();await check('Old Town camera controls have labels',async()=>{assert.equal(await p.locator('#vQual').isVisible(),true);assert.equal(await p.locator('#vMyHome').getAttribute('data-label'),'Go to my house')});console.log('Screenshot');await shot(p,`${process.cwd()}/shots/ui158-town-drawer.jpg`);await p.keyboard.press('Escape');
+ await check('Purchase deducts $4 and grants one star and cocoa ornament',async()=>{const r=await p.evaluate(async()=>{const a=ACTS.find(a=>a.id==='cocoa');const balance=EC.st.balance;await v3Buy('cocoa',a);return {spent:balance-EC.st.balance,star:prog.ch.filter(x=>x==='firsttreat').length,orn:has('v1')}});assert.deepEqual(r,{spent:4,star:1,orn:true});await p.evaluate(()=>{rwQ.length=0;nextRw()})});
+ await check('Repeat purchase charges but never duplicates first-treat star',async()=>{const r=await p.evaluate(async()=>{const a=ACTS.find(a=>a.id==='cocoa');await v3Buy('cocoa',a);return {balance:EC.st.balance,n:prog.ch.filter(x=>x==='firsttreat').length}});assert.deepEqual(r,{balance:242,n:1})});
+ await check('Insufficient funds grants no purchase',async()=>{const r=await p.evaluate(async()=>{practice158.balance=0;const n=prog.vil.t.length;await v3Buy('ginger',ACTS.find(a=>a.id==='ginger'));return prog.vil.t.length===n&&practice158.balance===0});assert.equal(r,true)});
+ await check('No new script errors',async()=>assert.deepEqual(errors,[]));
+ await p.setViewportSize({width:390,height:844});console.log('Screenshot');await shot(p,`${process.cwd()}/shots/ui158-town-phone.jpg`);await check('Phone drawer remains within viewport',async()=>{await p.locator('#vSide summary').click();const r=await p.locator('#vSide .hudPanel').boundingBox();assert.ok(r.x>=0&&r.x+r.width<=390)});
+}
+await c.close();}
+console.log(JSON.stringify({outcome:'passed',passed,failed:0,skipped:0,results,errors},null,2));
+}finally{await b.close()}

@@ -1,0 +1,20 @@
+/* Native details retain keyboard and touch access without another UI framework. */
+#bar{gap:6px;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:flex-end}
+.hudDrawer{position:relative;font:600 13px system-ui;color:#fff}
+.hudDrawer summary{list-style:none;padding:10px 13px;border-radius:20px;cursor:pointer;background:rgba(20,26,34,.88);box-shadow:0 2px 12px #0004}
+.hudDrawer summary::-webkit-details-marker{display:none}.hudDrawer summary:after{content:' ▾';color:#e5c779}
+.hudPanel{position:absolute;right:0;top:44px;min-width:190px;max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:10px;background:rgba(19,25,32,.96);border:1px solid #e8c66e55;border-radius:16px;box-shadow:0 8px 28px #0006}
+#bar .hudPanel button,#vSide .hudPanel button{position:relative;width:100%;height:auto;min-height:40px;border-radius:10px;text-align:left;white-space:nowrap;font-size:14px;padding:9px 12px;background:#ffffff12}
+.hudPanel button[data-label]:after{content:' ' attr(data-label);font:500 13px system-ui}.hudPanel .lbl{display:none!important}
+#vSide{top:128px;right:12px}#vSide .hudPanel{top:44px;min-width:190px}#vSide summary{font-size:13px}
+#vTitle{top:54px;padding:7px 14px;border-radius:16px;background:rgba(15,24,34,.76);font:600 15px system-ui;max-width:90vw;white-space:normal;text-align:center}
+#townHint{position:absolute;left:50%;top:94px;transform:translateX(-50%);padding:7px 12px;border-radius:20px;background:rgba(15,24,34,.85);color:#fff;font:500 12px system-ui;white-space:nowrap;pointer-events:none}
+#vNeed{top:54px!important;right:12px!important}#vTreats{top:10px;right:12px}#vTreats span{cursor:help}#vNeed .needLabel{font:500 11px system-ui}
+#hudTooltip{position:fixed;z-index:10000;max-width:min(290px,80vw);padding:9px 12px;border-radius:10px;background:#111b26;color:#fff;font:500 13px/1.45 system-ui;pointer-events:none;box-shadow:0 4px 18px #0006}
+#previewBadge{position:fixed;left:12px;bottom:12px;z-index:8;padding:6px 10px;border-radius:12px;background:#19242de8;color:#f3dfa8;font:600 11px system-ui;pointer-events:none}
+#journey{position:fixed;left:12px;top:176px;z-index:5;width:220px;color:#fff;font:500 13px/1.5 system-ui;background:rgba(18,27,36,.92);border:1px solid #e8c66e44;border-radius:16px;padding:12px}
+#journey summary{cursor:pointer;color:#f3dfa8;font-weight:600}#journey ol{padding-left:20px;margin:10px 0}#journey p{margin:8px 0}#journey button{border:0;border-radius:12px;padding:8px 12px;background:#d9b45a;color:#211809;font-weight:600;cursor:pointer}
+button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #f3dfa8;outline-offset:3px}
+@media(max-width:700px){#bar{top:48px;right:10px}#bar .hudDrawer summary{padding:9px 10px;font-size:12px}#vSide{top:142px;right:10px}#vNeed{top:102px!important;left:10px!important;right:auto!important;gap:6px!important}#vNeed .needLabel{display:none}#vTitle{display:block;top:148px;left:10px;transform:none;font-size:12px;max-width:60vw;text-align:left}#townHint{top:180px;left:10px;transform:none;max-width:85vw;white-space:normal}#journey{top:102px;max-width:calc(100vw - 50px)}body:has(#vil.show) #journey{top:220px}#previewBadge{bottom:4px;font-size:10px}#vTreats{max-width:220px}#vTreats span{font-size:16px}.hudPanel{max-width:calc(100vw - 40px)}}
+
+@media(max-width:700px){#bar{left:10px;max-width:none;gap:4px}#bar>.hudDrawer{order:0}#bar>button{order:1;padding:6px 9px}#bar>.hudDrawer summary{padding:9px 10px}#journey{top:192px}body:has(#vil.show) #journey{top:220px}}

@@ -1,0 +1,18 @@
+{
+  "outcome": "passed",
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    "Living Room has three labeled drawers",
+    "Decorate opens with original working buttons",
+    "Preset dialog opens",
+    "Old Town camera controls have labels",
+    "Purchase deducts $4 and grants one star and cocoa ornament",
+    "Repeat purchase charges but never duplicates first-treat star",
+    "Insufficient funds grants no purchase",
+    "No new script errors",
+    "Phone drawer remains within viewport"
+  ],
+  "errors": []
+}
