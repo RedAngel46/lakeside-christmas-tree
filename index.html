@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <script>/* v152: no more hard refresh. GitHub Pages serves every file with a 10-minute browser cache and can't set headers, so: each release has a BUILD number, every rig/ and tex/ download carries ?v=BUILD (a new release can't reuse old models), and at start and whenever the tab comes back the page checks version.json (never cached); if a newer release is out it reloads itself (at start) or offers a reload (mid-game) */
-const BUILD='177'; const UI_PREVIEW=false;
+const BUILD='178'; const UI_PREVIEW=false;
 (function w(){if(window.THREE&&THREE.DefaultLoadingManager)THREE.DefaultLoadingManager.setURLModifier(u=>/^(rig|tex)\//.test(u)&&!/[?]v=/.test(u)?u+'?v='+BUILD:u);else setTimeout(w,30)})();
 function verCheck(boot){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;if(boot||!(window.V3&&V3.on)){location.replace(location.pathname+'?v='+j.v+location.hash);return}if(typeof toast==='function')toast('A new version of the village is out: reload the page to get it')}).catch(()=>{})}
 verCheck(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck(false)});
@@ -16746,7 +16746,7 @@ function xrBuild(){if(XR.built)return;XR.built=true;const S=S3,g=XR.g=new THREE.
  // Two new tributaries and three small bridges join the original woodland creek.
  for(let n=0;n<2;n++){const C=[];for(let z=145;z<=290;z+=3)C.push([n?1302+6*Math.sin(z/19):1045+7*Math.sin(z/22),z]);xrPath(C,3.3,xrMat('#365f60'));for(const z of n?[192]:[176,225]){const x=n?1302+6*Math.sin(z/19):1045+7*Math.sin(z/22);XR.bridges.push([x,z]);for(let k=0;k<15;k++)xrBox(wood,[x-2.6+k*.37,.16,z],[.33,.16,4.7]);for(const sd of[-1,1]){xrBox(wood,[x,.87,z+sd*2.22],[5.5,.08,.08]);for(const dx of[-2.5,0,2.5])xrBox(wood,[x+dx,.51,z+sd*2.22],[.1,1,.1])}}}
  // Low-cost animated waterfall: striped falling water, mist and a dark plunge pool.
- const rockC=cvs(128,256),rq=rockC.getContext('2d');rq.fillStyle='#565e59';rq.fillRect(0,0,128,256);for(let i=0;i<400;i++){rq.strokeStyle=i%3?'rgba(15,26,22,.22)':'rgba(171,170,145,.2)';rq.lineWidth=rnd(1,4);rq.beginPath();const x=rnd(0,128),y=rnd(0,256);rq.moveTo(x,y);rq.lineTo(x+rnd(-8,8),y+rnd(10,55));rq.stroke()}stone.map=tex(rockC);stone.needsUpdate=true;stone.side=THREE.DoubleSide;const cliff=new THREE.PlaneGeometry(16,9,18,14),cp=cliff.attributes.position;for(let i=0;i<cp.count;i++){const x=cp.getX(i),y=cp.getY(i);cp.setXYZ(i,1339+x,4.2+y,218+.55*Math.sin(x*2.7)+.4*Math.cos(y*2.4+x))}cliff.computeVertexNormals();xrMesh(cliff,stone);xrBox(stone,[1331,3.8,221],[3.3,8.5,6]);xrBox(stone,[1347,3.8,221],[3.3,8.5,6]);for(let i=0;i<22;i++){const a=i/22*Math.PI*2;const rock=xrMesh(new THREE.DodecahedronGeometry(1,0),stone,[1339+Math.cos(a)*7,.17,211+Math.sin(a)*6.5],[rnd(.5,1.1),rnd(.3,.7),rnd(.5,1.1)]);rock.rotation.y=i*.72}
+ const rockC=cvs(128,256),rq=rockC.getContext('2d');rq.fillStyle='#565e59';rq.fillRect(0,0,128,256);for(let i=0;i<400;i++){rq.strokeStyle=i%3?'rgba(15,26,22,.22)':'rgba(171,170,145,.2)';rq.lineWidth=rnd(1,4);rq.beginPath();const x=rnd(0,128),y=rnd(0,256);rq.moveTo(x,y);rq.lineTo(x+rnd(-8,8),y+rnd(10,55));rq.stroke()}stone.map=tex(rockC);stone.needsUpdate=true;XR.stone=stone;stone.side=THREE.DoubleSide;const cliff=new THREE.PlaneGeometry(16,9,18,14),cp=cliff.attributes.position;for(let i=0;i<cp.count;i++){const x=cp.getX(i),y=cp.getY(i);cp.setXYZ(i,1339+x,4.2+y,218+.55*Math.sin(x*2.7)+.4*Math.cos(y*2.4+x))}cliff.computeVertexNormals();xrMesh(cliff,stone);xrBox(stone,[1331,3.8,221],[3.3,8.5,6]);xrBox(stone,[1347,3.8,221],[3.3,8.5,6]);for(let i=0;i<22;i++){const a=i/22*Math.PI*2;const rock=xrMesh(new THREE.DodecahedronGeometry(1,0),stone,[1339+Math.cos(a)*7,.17,211+Math.sin(a)*6.5],[rnd(.5,1.1),rnd(.3,.7),rnd(.5,1.1)]);rock.rotation.y=i*.72}
  const wc=cvs(128,256),wq=wc.getContext('2d');wq.clearRect(0,0,128,256);const fade=wq.createLinearGradient(0,0,128,0);fade.addColorStop(0,'rgba(108,156,159,0)');fade.addColorStop(.15,'rgba(108,156,159,.6)');fade.addColorStop(.85,'rgba(108,156,159,.6)');fade.addColorStop(1,'rgba(108,156,159,0)');wq.fillStyle=fade;wq.fillRect(0,0,128,256);for(let i=0;i<80;i++){wq.fillStyle='rgba(235,249,245,'+rnd(.1,.7)+')';wq.beginPath();const x=rnd(0,128),y=rnd(0,256);wq.lineWidth=rnd(.6,2);wq.strokeStyle=wq.fillStyle;wq.moveTo(x,y);wq.quadraticCurveTo(x+rnd(-3,3),y+45,x+rnd(-2,2),y+90);wq.stroke()}XR.fallTex=tex(wc,[1,2]);const fall=xrMesh(S.planeG,new THREE.MeshBasicMaterial({map:XR.fallTex,transparent:true,opacity:.75,side:THREE.DoubleSide}),[1339,4.2,215.9],[5.4,7.8,1]);const pool=xrMesh(new THREE.CircleGeometry(7,28),water,[1339,.06,211]);pool.rotation.x=-Math.PI/2;const sprayP=[];for(let i=0;i<80;i++)sprayP.push(1339+rnd(-3,3),rnd(.1,2),213+rnd(-2,1));const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sprayP,3));XR.spray=new THREE.Points(sg,new THREE.PointsMaterial({color:'#f0ffff',size:.13,transparent:true,opacity:.48}));XR.g.add(XR.spray);xrBench(1329,207,Math.PI/2);
  // Stable: three open bays, feed troughs, hay and a fenced paddock.
  for(const x of[960,966,972,978])xrBox(wood,[x,1.8,190],[.18,3.6,.18]);xrBox(wood,[969,1.7,196],[19,.12,.1]);xrBox(wood,[969,1.8,184],[19,3.6,.16]);for(const x of[960,966,972,978]){xrBox(wood,[x,.7,190],[.12,1.4,12]);XR.walls.push([x-.12,x+.12,184,196])}const roof=XR.stableRoof=xrBox(xrMat('#3c4640'),[969,3.75,190],[21,.2,15]);roof.rotation.z=.05;for(const x of[963,969,975]){xrBox(xrMat('#bd9c56'),[x,.4,185],[1.4,.7,1]);xrBox(xrMat('#363c37'),[x,.65,194],[1.4,.7,.5])}for(const z of[205,218])for(let x=941;x<997;x+=4){if(z===205&&x>957&&x<981)continue;xrBox(wood,[x,.6,z],[4,.08,.08]);xrBox(wood,[x,1.2,z],[4,.08,.08]);xrBox(wood,[x,.7,z],[.12,1.4,.12])}
@@ -17038,7 +17038,7 @@ function campSit(x,z,ry,h,tag){xrSeat(x,z,ry,h);if(V3.pose)V3.pose.camp=tag||{}}
 function campAct(id,x,z,lab,go,r){return xrAct('camp'+id,x,z,lab,go,r||1.3)}
 function campChalet(i,cx,cz){const g=new THREE.Group();g.position.set(cx,0,cz);XR.g.add(g);const B=(m,u,y,w,su,sy,sw)=>xrBox(m,[u,y,w],[su,sy,sw],g);
   const T=plTexs(),ced=xrMat('#9a7350');ced.map=T.ced.clone();ced.map.wrapS=ced.map.wrapT=THREE.RepeatWrapping;ced.map.repeat.set(2,1);ced.needsUpdate=true;
-  const floor=xrMat('#a27a52'),dark=xrMat('#4b3626'),white=xrMat('#efe8da'),glass=new THREE.MeshPhysicalMaterial({color:'#bcd6dc',transparent:true,opacity:.3,roughness:.1}),roofM=xrMat(S3.sea.snow?'#e6ecf2':'#3d4a44'),warm=new THREE.MeshBasicMaterial({color:'#ffd9a0'});
+  const floor=xrMat('#d2b896');floor.map=propTex('boards',[2,3]),dark=xrMat('#4b3626'),white=xrMat('#efe8da'),glass=new THREE.MeshPhysicalMaterial({color:'#bcd6dc',transparent:true,opacity:.3,roughness:.1}),roofM=xrMat(S3.sea.snow?'#e6ecf2':'#3d4a44'),warm=new THREE.MeshBasicMaterial({color:'#ffd9a0'});
   /* shell: front (u=-4.5, door) faces the firepit; walls are XR walls so you walk round them and in through the door */
   B(floor,0,.06,0,9,.12,12);B(floor,-5.4,.1,0,1.8,.2,12);
   for(const s of[-1,1]){B(ced,0,1.6,s*6,9,3.2,.2);XR.walls.push([cx-4.5,cx+4.5,cz+s*6-.15,cz+s*6+.15])}
@@ -17047,40 +17047,40 @@ function campChalet(i,cx,cz){const g=new THREE.Group();g.position.set(cx,0,cz);X
   for(const w of[-3.4,3.4]){B(glass,-4.5,1.7,w,.06,1.1,1.6);B(dark,-4.5,1.7,w,.24,1.2,.08);B(dark,-4.5,2.27,w,.24,.08,1.7);B(dark,-4.5,1.13,w,.24,.08,1.7)}
   for(const w of[-3,3]){B(glass,4.5,1.8,w,.06,1,1.4);B(dark,4.5,1.8,w,.24,1.1,.07)}
   /* a ceiling seen from inside; the gable roof above it hides for the third-person camera indoors */
-  {const c=xrMesh(S3.planeG,xrMat('#6a4a30'),[0,3.15,0],[9,12,1],g);c.rotation.x=Math.PI/2}
+  {const c=xrMesh(S3.planeG,Object.assign(xrMat('#a48a6c'),{map:propTex('bat',[3,3]),side:THREE.DoubleSide}),[0,3.15,0],[9,12,1],g);c.rotation.x=Math.PI/2}
   /* gable roof (hidden from inside) and gable ends */
   const roof=new THREE.Group();g.add(roof);for(const s of[-1,1]){const r=xrBox(roofM,[s*2.45,3.7,0],[5.6,.2,13],roof);r.rotation.z=-s*.5}
   const tri=new THREE.Shape();tri.moveTo(-6,0);tri.lineTo(6,0);tri.lineTo(0,1.85);tri.closePath();for(const s of[-1,1]){const m=xrMesh(new THREE.ShapeGeometry(tri),ced,[s*4.5,3.2,0],null,roof);m.rotation.y=Math.PI/2;m.material=ced.clone();m.material.side=THREE.DoubleSide}
   const sg=cvs(256,64),q=sg.getContext('2d');q.fillStyle='#3a2a1c';q.fillRect(0,0,256,64);q.fillStyle='#f3e2bd';q.textAlign='center';q.font='600 28px Georgia';q.fillText(i?'Cedar Chalet':'Fern Chalet',128,42);xrMesh(S3.planeG,new THREE.MeshLambertMaterial({map:tex(sg)}),[-4.62,3.45,0],[2.2,.55,1],g).rotation.y=-Math.PI/2;
   /* porch: railing, two chairs, a lantern */
   for(const w of[-5.8,-2.5,2.5,5.8])B(dark,-6.2,.55,w,.1,.9,.1);B(dark,-6.2,1.0,-4.15,.08,.08,3.4);B(dark,-6.2,1.0,4.15,.08,.08,3.4);B(warm,-4.75,2.3,-1.3,.18,.26,.18);
-  for(const w of[-4.6,4.6]){B(xrMat('#8a5a34'),-5.4,.45,w,.6,.08,.6);B(xrMat('#8a5a34'),-5.1,.75,w,.08,.6,.6);campAct('porch'+i+w,cx-5.6,cz+w,'🪑 Sit on the porch',()=>campSit(cx-5.4,cz+w,-Math.PI/2,.5))}
+  for(const w of[-4.6,4.6]){propPut('Rockingchair_01',g,[-5.35,0,w],-Math.PI/2,[.7,null,null],propOld(g,()=>{B(xrMat('#8a5a34'),-5.4,.45,w,.6,.08,.6);B(xrMat('#8a5a34'),-5.1,.75,w,.08,.6,.6)}));campAct('porch'+i+w,cx-5.6,cz+w,'🪑 Sit on the porch',()=>campSit(cx-5.4,cz+w,-Math.PI/2,.5))}
   /* kitchen along the back wall: counter, stove with burners, fridge, shelf */
   B(xrMat('#6f4c32'),3.95,.47,-4,.8,.94,3.4);B(xrMat('#d8d0c0'),3.95,.96,-4,.86,.06,3.5);B(xrMat('#26282a'),3.95,.99,-4.6,.7,.02,.9);for(const d of[-.2,.2])for(const e of[-.2,.2])B(xrMat('#555'),3.8+d,1.01,-4.6+e,.18,.01,.18);B(white,4.05,1.0,-5.55,.8,2,.8);B(dark,4.2,1.9,-3.4,.3,.05,1.6);
   for(let k=0;k<4;k++)B(xrMat(['#b3121c','#e8c66e','#2e5a3a','#efe8da'][k]),4.2,2.02,-4+k*.3,.18,.18,.12);
   const pot=xrMesh(new THREE.CylinderGeometry(.18,.16,.2,12),xrMat('#2a2a2a'),[3.85,1.1,-4.4],null,g);
   campAct('cook'+i,cx+3,cz-4.2,'🍳 Cook dinner for everyone',()=>campCook(i),1.4);
   /* dining table for six */
-  const tw=xrMat('#7a5132');B(tw,1,.78,-3.6,1.1,.07,2.3);for(const a of[-.45,.45])for(const b of[-1,1])B(tw,1+a,.39,-3.6+b,.08,.78,.08);
-  const chair=(u,w,ry)=>{const c=new THREE.Group();c.position.set(u,0,w);c.rotation.y=ry;g.add(c);xrBox(tw,[0,.46,0],[.46,.06,.46],c);xrBox(tw,[0,.75,-.21],[.46,.55,.05],c);for(const a of[-.19,.19])for(const b of[-.19,.19])xrBox(tw,[a,.22,b],[.05,.45,.05],c);
+  const tw=xrMat('#7a5132');propPut('painted_wooden_table',g,[1,0,-3.6],Math.PI/2,[2.3,.8,1.1],propOld(g,()=>{B(tw,1,.78,-3.6,1.1,.07,2.3);for(const a of[-.45,.45])for(const b of[-1,1])B(tw,1+a,.39,-3.6+b,.08,.78,.08)}));
+  const chair=(u,w,ry)=>{const c=new THREE.Group();c.position.set(u,0,w);c.rotation.y=ry;g.add(c);xrBox(tw,[0,.46,0],[.46,.06,.46],c);xrBox(tw,[0,.75,-.21],[.46,.55,.05],c);for(const a of[-.19,.19])for(const b of[-.19,.19])xrBox(tw,[a,.22,b],[.05,.45,.05],c);propPut('painted_wooden_chair_01',c,[0,0,0],0,[.48,null,null],c.children.slice());
     campAct('seat'+i+'_'+u+'_'+w,cx+u,cz+w,'🪑 Sit at the table',()=>campSit(cx+u,cz+w,ry,.48,{table:i}),.75)};
   chair(.15,-4.2,Math.PI/2);chair(.15,-3.0,Math.PI/2);chair(1.85,-4.2,-Math.PI/2);chair(1.85,-3.0,-Math.PI/2);chair(1,-5.05,0);chair(1,-2.15,Math.PI);
   const pl=[];for(const [u,w] of[[.5,-4.2],[.5,-3],[1.5,-4.2],[1.5,-3],[1,-4.65],[1,-2.55]]){const p=new THREE.Group();p.position.set(u,.83,w);p.visible=false;g.add(p);xrMesh(new THREE.CylinderGeometry(.16,.13,.02,16),white,[0,0,0],null,p);xrMesh(S3.sphG,xrMat('#d8a24a'),[-.04,.04,0],[.08,.035,.07],p);xrMesh(S3.sphG,xrMat('#4f8a34'),[.06,.035,.03],[.05,.03,.05],p);xrMesh(S3.sphG,xrMat('#a3121c'),[.05,.035,-.05],[.03,.025,.03],p);pl.push(p)}
   const bowl=new THREE.Group();bowl.position.set(1,.83,-3.6);bowl.visible=false;g.add(bowl);xrMesh(new THREE.CylinderGeometry(.22,.16,.14,16),xrMat('#c96a2a'),[0,.07,0],null,bowl);xrMesh(new THREE.CylinderGeometry(.2,.2,.02,16),xrMat('#e0b050'),[0,.13,0],null,bowl);pl.push(bowl);CAMP.plates[i]=pl;
   /* sleeping corner: double bed and a bunk bed with a ladder, heads against the back wall */
   const quilt=xrMat(i?'#2f5a7a':'#8f2a2a'),sheet=xrMat('#f2efe8');
-  B(tw,3.35,.25,1.2,2.2,.3,1.7);B(sheet,3.35,.47,1.2,2.1,.16,1.6);B(quilt,3.05,.57,1.2,1.5,.05,1.64);B(tw,4.42,.75,1.2,.12,1.1,1.7);for(const w of[.8,1.6])B(white,4.0,.62,w,.4,.12,.6);
+  propPut('GothicBed_01',g,[3.3,0,1.2],-Math.PI/2,[1.75,null,2.3],propOld(g,()=>{B(tw,3.35,.25,1.2,2.2,.3,1.7);B(sheet,3.35,.47,1.2,2.1,.16,1.6);B(quilt,3.05,.57,1.2,1.5,.05,1.64);B(tw,4.42,.75,1.2,.12,1.1,1.7);for(const w of[.8,1.6])B(white,4.0,.62,w,.4,.12,.6)}));propPut('painted_wooden_cabinet',g,[4.15,0,-1.2],-Math.PI/2,[1.0,null,null]);
   campAct('bed'+i,cx+2.2,cz-.1,'🛏️ Lie on the bed',()=>campLie(cx+4.05,cz+1.2,-1,0,.55,[cx+2.2,cz-.1],true,'🛏️ You stretch out on the big bed · walk to get up'),1.3);
   for(const y of[0,1.1]){B(tw,3.4,.3+y,5.1,2.1,.12,1.05);B(sheet,3.4,.42+y,5.1,2,.12,.95);B(xrMat(i?'#6a8a3a':'#c9a24a'),3.1,.5+y,5.1,1.4,.05,.98);B(white,4.15,.52+y,5.1,.35,.1,.6)}
   for(const u of[2.4,4.4])for(const w of[4.6,5.6])B(tw,u,1.0,w,.08,2,.08);for(let k=0;k<5;k++)B(tw,2.35,.25+k*.33,4.55,.06,.04,.5);B(tw,2.35,1.0,4.3,.06,2,.05);B(tw,2.35,1.0,4.8,.06,2,.05);
   campAct('bunkLo'+i,cx+1.9,cz+4.2,'🛏️ Lie on the bottom bunk',()=>campLie(cx+4.1,cz+5.1,-1,0,.45,[cx+1.9,cz+4.2],true,'🛏️ Snug in the bottom bunk · walk to get up'),1);
   campAct('bunkHi'+i,cx+2.1,cz+3.7,'🪜 Climb to the top bunk',()=>campLie(cx+4.1,cz+5.1,-1,0,1.55,[cx+1.9,cz+4.2],true,'🪜 Up the ladder to the top bunk · walk to climb down'),1);
   /* living corner: couch, armchair, coffee table, rug, wood stove */
-  const sofa=xrMat(i?'#5a6a4a':'#7a4a3a');B(sofa,-1.5,.25,5.45,2.3,.5,.9);B(sofa,-1.5,.7,5.85,2.3,.6,.25);for(const u of[-2.75,-.25])B(sofa,u,.5,5.45,.2,.5,.9);
+  const sofa=xrMat(i?'#5a6a4a':'#7a4a3a');propPut('Sofa_01',g,[-1.5,0,5.45],Math.PI,[2.4,null,1.0],propOld(g,()=>{B(sofa,-1.5,.25,5.45,2.3,.5,.9);B(sofa,-1.5,.7,5.85,2.3,.6,.25);for(const u of[-2.75,-.25])B(sofa,u,.5,5.45,.2,.5,.9)}));
   for(const u of[-2.2,-1.5,-.8])campAct('sofa'+i+u,cx+u,cz+4.6,'🛋️ Sit on the couch',()=>campSit(cx+u,cz+5.3,Math.PI,.5,{sofa:i}),.75);
   campAct('sofaLie'+i,cx-1.5,cz+4.4,'🛋️ Stretch out on the couch',()=>campLie(cx-2.5,cz+5.4,1,0,.5,[cx-1.5,cz+4.4],false,'🛋️ You stretch out on the couch · walk to get up'),.9);
-  B(sofa,-3.3,.3,2.6,.85,.5,.85);B(sofa,-3.3,.75,2.95,.85,.5,.18);campAct('arm'+i,cx-3.3,cz+2.0,'🪑 Sit in the armchair',()=>campSit(cx-3.3,cz+2.55,Math.PI,.5),.8);
-  B(tw,-1.5,.4,4.1,1.1,.06,.6);xrMesh(new THREE.CylinderGeometry(1.5,1.5,.01,24),xrMat('#7a2a2a'),[-1.5,.13,3.9],null,g);
+  propPut('ArmChair_01',g,[-3.3,0,2.65],Math.PI,[.9,null,null],propOld(g,()=>{B(sofa,-3.3,.3,2.6,.85,.5,.85);B(sofa,-3.3,.75,2.95,.85,.5,.18)}));campAct('arm'+i,cx-3.3,cz+2.0,'🪑 Sit in the armchair',()=>campSit(cx-3.3,cz+2.55,Math.PI,.5),.8);
+  propPut('painted_wooden_table',g,[-1.5,0,4.1],0,[1.1,.45,.6],propOld(g,()=>B(tw,-1.5,.4,4.1,1.1,.06,.6)));xrMesh(new THREE.CylinderGeometry(1.5,1.5,.01,24),xrMat('#7a2a2a'),[-1.5,.13,3.9],null,g);
   B(xrMat('#202020'),-3.9,.55,-5.4,.7,1.1,.6);B(new THREE.MeshBasicMaterial({color:'#ff9a3a'}),-3.58,.5,-5.4,.02,.4,.4);B(xrMat('#202020'),-3.9,2.4,-5.4,.18,2.6,.18);
   B(warm,1,2.95,-3.6,.4,.12,.4);B(warm,-1.5,2.95,4.2,.4,.12,.4);B(warm,3.3,2.95,1.2,.4,.12,.4);
   const L=new THREE.Vector3(cx,2.5,cz);S3.glowAt(L,5,0xffc080,.25);
@@ -17165,4 +17165,54 @@ function campBuild(){if(CAMP.built||!XR.built)return;CAMP.built=true;const S=S3,
   const A=CAMP.anim;if(A&&A.k==='slide'){if(!po||!po.camp||!po.camp.slide){CAMP.anim=null}else{const u=Math.min(1,(V3T-A.t0)/1.3),k=meAv().k||1;po.ax=A.x0+(A.x1-A.x0)*u;po.ay=1.86-1.6*u-.9*k+.04;po.cx=po.ax;if(u>=1){CAMP.anim=null;V3.pose=null;V3.pos.set(A.x1-.8,0,A.z);V3.near=undefined;v3Msg('🛝 Wheee! · again?',1800)}}}}}
 {const b=xrBuild;xrBuild=function(){const had=XR.built,r=b.apply(this,arguments);if(!had&&XR.built)try{campBuild()}catch(e){console.error('camp',e)}return r}}
 {const on=mpOn;mpOn=function(ev,p){if(ev==='camp'&&p&&p.id!==(typeof LB!=='undefined'&&LB.id)){if(!CAMP.built)return;const i=p.c===1?1:0;if(p.op==='dinner')campServe(i,false);else if(p.op==='clear'){CAMP.dinner.delete(i);for(const q of CAMP.plates[i]||[])q.visible=false}return}return on.apply(this,arguments)}}
+
+/* v178: real furniture, rocks and cliff (Poly Haven, CC0: props/*.glb, tex/cliff*.jpg). Each model replaces a box stand-in only once it has loaded, so a failed download leaves the old look. */
+const PROPS={c:{}};
+function propLoad(n){return PROPS.c[n]||(PROPS.c[n]=new Promise(ok=>{try{rigLibs();new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('props/'+n+'.glb?v='+BUILD,g=>ok(g.scene),undefined,()=>ok(null))}catch(e){ok(null)}}))}
+/* fit model n into size [w,h,d] (model axes; a null follows the others' scale), base on y=0 at p in parent, turned ry; then hide the stand-ins */
+function propFit(o,size){const b=new THREE.Box3().setFromObject(o),d=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),k=[d.x,d.y,d.z].map((v,i)=>size[i]?size[i]/v:0),u=k.filter(Boolean),m=u.reduce((a,v)=>a+v,0)/u.length,K=k.map(v=>v||m);o.scale.set(...K);o.position.set(-c.x*K[0],-b.min.y*K[1],-c.z*K[2]);return K}
+function propPut(n,parent,p,ry,size,old){const g=new THREE.Group();g.position.set(...p);g.rotation.y=ry||0;parent.add(g);propLoad(n).then(s=>{if(!s)return;const o=s.clone();propFit(o,size);g.add(o);for(const q of old||[])q.visible=false});return g}
+/* the meshes fn adds to parent, so they can be the stand-ins of a model */
+function propOld(parent,fn){const n=parent.children.length;fn();return parent.children.slice(n)}
+/* swap the faceted dodecahedron rocks for one instanced real rock (same spot, a little lower and rounder) */
+function propRocks(n,olds){if(!olds.length)return;propLoad(n).then(s=>{if(!s)return;const {geo,mesh}=propUnit(s);
+  const im=new THREE.InstancedMesh(geo,mesh.material,olds.length),m=new THREE.Matrix4(),p=new THREE.Vector3(),sc=new THREE.Vector3();olds.forEach((o,i)=>{p.copy(o.position);p.y-=o.scale.y*.75;sc.set(o.scale.x*2.4,o.scale.y*1.5,o.scale.z*2.4);im.setMatrixAt(i,m.compose(p,o.quaternion,sc));o.visible=false});olds[0].parent.add(im);PROPS[n+'Rocks']=im})}
+/* the model's first mesh as a 1×1×1 geometry standing on y=0; positions are meshopt-quantized (int16), so unpack them to floats before moving them */
+function propUnit(s){let mesh;s.traverse(o=>{if(o.isMesh&&!mesh)mesh=o});mesh.updateWorldMatrix(true,false);const geo=mesh.geometry.clone(),P=geo.attributes.position,f=new Float32Array(P.count*3);for(let i=0;i<P.count;i++){f[i*3]=P.getX(i);f[i*3+1]=P.getY(i);f[i*3+2]=P.getZ(i)}geo.setAttribute('position',new THREE.BufferAttribute(f,3));geo.applyMatrix4(mesh.matrixWorld);geo.computeBoundingBox();const b=geo.boundingBox,d=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());geo.translate(-c.x,-b.min.y,-c.z);geo.scale(1/d.x,1/d.y,1/d.z);return {geo,mesh}}
+function propTex(n,r,data){const t=new THREE.TextureLoader().load('tex/'+n+'.jpg?v='+BUILD);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...r);if(!data)t.colorSpace=THREE.SRGBColorSpace;return t}
+function propCliff(){const st=XR.stone;if(!st)return;
+  const m=new THREE.MeshStandardMaterial({map:propTex('cliff',[4,2.4]),normalMap:propTex('cliff_n',[4,2.4],1),roughness:.92,color:'#b8b4aa',side:THREE.DoubleSide});XR.g.traverse(o=>{if(o.isMesh&&o.material===st&&o.geometry.type==='PlaneGeometry')o.material=m})}
+/* the waterfall cliff: big boulders either side of and behind the falling water, framing the rock face; the face moves forward so the hill behind no longer pokes through it */
+function propCliffRocks(){const st=XR.stone;if(!st)return;propLoad('rocks').then(s=>{if(!s)return;const {geo,mesh}=propUnit(s);
+  /* [x, z, base y, width, height, depth, turn] */
+  const R=[[1330.4,216.9,-.3,4.8,3.6,4,.3],[1347.6,216.9,-.3,4.8,3.8,4,1.2],[1327.4,217.8,-.3,4.2,2.4,3.6,5],[1350.6,217.8,-.3,4.2,2.6,3.6,3.3]];
+  const im=new THREE.InstancedMesh(geo,mesh.material,R.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0);R.forEach(([x,z,y,w,h,dd,r],i)=>im.setMatrixAt(i,m.compose(new THREE.Vector3(x,y,z),q.setFromAxisAngle(Y,r),new THREE.Vector3(w,h,dd))));XR.g.add(im);PROPS.cliff=im;
+  XR.g.traverse(o=>{if(o.isMesh&&o.geometry.type==='PlaneGeometry'&&o.geometry.parameters.width===16&&o.geometry.parameters.height===9)o.position.z-=1.3})})}
+function propsWorld(){propCliffRocks();const dod=XR.g.children.filter(o=>o.isMesh&&o.geometry.type==='DodecahedronGeometry');propRocks('rocks',dod.filter(o=>o.scale.x>=.45));propCliff();
+  /* camp: a real stone fire ring and a picnic table by the chalets */
+  if(CAMP.fire){const {fx,fz}=CAMP.fire;propPut('stone_fire_pit',XR.g,[fx,0,fz],0,[2.6,null,2.6],dod.filter(o=>o.scale.x<.45&&Math.hypot(o.position.x-fx,o.position.z-fz)<1.5));propPut('wooden_picnic_table',XR.g,[fx-6,0,fz+5],.4,[1.9,null,null])}}
+{const b=campBuild;campBuild=function(){const had=CAMP.built,r=b.apply(this,arguments);if(!had&&CAMP.built)try{propsWorld()}catch(e){console.error('props',e)}return r}}
+/* v178 winter gear: a knit beanie with a bobble and a wrapped scarf follow the head and neck bones whenever it's cold enough for chimney smoke */
+function crowdWarm(r,i){const K=['#7a1f24','#24344f','#3d4a3a','#d8d2c4','#5a4636','#8a6a2a','#2a2a2e'],k=c=>new THREE.MeshStandardMaterial({color:c,roughness:1}),a=k(K[i%7]),b=k(K[(i*3+2)%7]);
+  const hat=new THREE.Group(),sc=new THREE.Group(),M=(g,m,par,p,s)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);if(s)o.scale.set(...s);par.add(o);return o};
+  M(new THREE.SphereGeometry(.1,18,9,0,Math.PI*2,0,Math.PI/2),a,hat,[0,.125,.0],[1.05,1.15,1.12]);M(new THREE.CylinderGeometry(.104,.104,.045,18,1,true),b,hat,[0,.14,.0],[1.05,1,1.12]);if(i%2)M(new THREE.SphereGeometry(.032,10,8),b,hat,[0,.25,0]);
+  M(new THREE.TorusGeometry(.072,.032,8,20),b,sc,[0,0,.01],[1,1,.85]).rotation.x=Math.PI/2;M(new THREE.BoxGeometry(.07,.26,.02),b,sc,[.045,-.13,.085]).rotation.z=.08;
+  hat.visible=sc.visible=false;S3.scene.add(hat,sc);r.hat=hat;r.scarf=sc;r.hb=r.m.getObjectByName('Bip01_Head');r.nb=r.m.getObjectByName('Bip01_Neck')}
+function crowdWarmAt(r){const on=!!(S3.sea&&(S3.sea.smoke||S3.sea.snow))&&r.m.visible&&r.hb&&r.nb;r.hat.visible=r.scarf.visible=on;if(!on)return;r.hb.getWorldPosition(r.hat.position);r.nb.getWorldPosition(r.scarf.position);r.scarf.position.y-=.06;r.hat.quaternion.copy(r.m.quaternion);r.scarf.quaternion.copy(r.m.quaternion);r.hat.scale.setScalar(r.m.scale.x);r.scarf.scale.setScalar(r.m.scale.x)}
+/* v178: the townspeople walking and chatting nearest you become real people (the sellers' Rocketbox winter looks, so no extra download); the old figure stays the hidden anchor that the town moves, and farther away it is shown as before */
+const TOWNRIG={n:14,on:new Set(),pool:{}};
+function crowdG(v){const g=VEND.g[v];if(g&&!Array.isArray(g))return g;if(!g){VEND.g[v]=[];rigLibs();new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('rig/rb'+v+'.glb',G=>{rbInPlace(G.animations);const L=VEND.g[v];VEND.g[v]=G;for(const q of L)vendMk(q,G)},undefined,e=>console.error('crowd rig',e))}return null}
+function crowdOn(p){const v=VEND.v[(PEOPLE.indexOf(p)*7)%VEND.v.length],g=crowdG(v);if(!g)return;let r=(TOWNRIG.pool[v]||(TOWNRIG.pool[v]=[])).pop();
+  if(!r){const m=SkeletonUtils.clone(g.scene);m.traverse(o=>{if(o.isMesh)rbMat(o)});m.scale.setScalar(v[0]==='m'?1:1.047);const mx=new THREE.AnimationMixer(m),A={};for(const c of g.animations)A[c.name]=mx.clipAction(c);S3.scene.add(m);r={v,m,mx,A}}
+  if(!r.hat)crowdWarm(r,PEOPLE.indexOf(p));r.cur=null;r.m.visible=true;p.cr=r;p.cvis=p.g.children.map(c=>c.visible);TOWNRIG.on.add(p)}
+function crowdOff(p){const r=p.cr;if(r){r.m.visible=false;if(r.hat)r.hat.visible=r.scarf.visible=false;TOWNRIG.pool[r.v].push(r)}(p.cvis||[]).forEach((v,i)=>{if(p.g.children[i])p.g.children[i].visible=v});p.cr=null;TOWNRIG.on.delete(p)}
+function crowdOk(p){return p.g&&!p.stall&&!p.santa&&!(p.k&&p.k<.85)&&!(S3.skaters||[]).includes(p)&&p.g.parent&&p.g.parent.visible&&p.g.visible}
+function crowdRig(dt){if(!S3||!S3.cam)return;const P=S3.cam.position,W=new THREE.Vector3(),cand=[];
+  for(const p of PEOPLE){if(!crowdOk(p)){if(p.cr)crowdOff(p);continue}const L=p.g.position;if(!p.cl)p.cl=L.clone();p.cv=(p.cv||0)*.85+Math.hypot(L.x-p.cl.x,L.z-p.cl.z)/Math.max(dt,1e-3)*.15;p.cl.copy(L);if(p.cv>.25)p.cw=V3T;
+    /* walkers (moved in the last few seconds) and anyone standing upright; seated figures (thighs raised) keep their own pose */
+    const lg=p.legs&&p.legs[0];if(V3T-(p.cw||-99)>4&&!(lg&&Math.abs(lg.rotation.x)<.3&&Math.abs(lg.rotation.z)<.3))continue;p.g.getWorldPosition(W);const d=Math.hypot(W.x-P.x,W.z-P.z);if(d<40)cand.push([d,p])}
+  cand.sort((a,b)=>a[0]-b[0]);const keep=new Set(cand.slice(0,TOWNRIG.n).map(c=>c[1]));for(const p of[...TOWNRIG.on])if(!keep.has(p))crowdOff(p);
+  for(const p of keep){if(!p.cr)crowdOn(p);const r=p.cr;if(!r)continue;for(const c of p.g.children)c.visible=false;p.g.getWorldPosition(r.m.position);p.g.getWorldQuaternion(r.m.quaternion);
+    const nm=p.cv>.25&&r.A.Walk?'Walk':'Idle',ac=r.A[nm];if(ac&&r.cur!==ac){ac.reset().fadeIn(.3).play();if(r.cur)r.cur.fadeOut(.3);r.cur=ac}if(nm==='Walk')ac.timeScale=Math.min(1.5,Math.max(.6,p.cv/1.3));r.mx.update(dt);crowdWarmAt(r)}}
+{const vr=vendRig;vendRig=function(dt){const r=vr.apply(this,arguments);try{crowdRig(dt)}catch(e){console.error('crowd',e)}return r}}
 </script></body></html>

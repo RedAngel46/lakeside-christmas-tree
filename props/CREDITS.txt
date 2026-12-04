@@ -1,0 +1,2 @@
+Models from Poly Haven (https://polyhaven.com), CC0 licence, packed with gltf-transform (meshopt, WebP):
+ArmChair_01, GothicBed_01, Rockingchair_01, Sofa_01, painted_wooden_cabinet, painted_wooden_chair_01, painted_wooden_table, stone_fire_pit, wooden_picnic_table, rocks=rock_moss_set_01 (rock01)
