@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <script>/* v152: no more hard refresh. GitHub Pages serves every file with a 10-minute browser cache and can't set headers, so: each release has a BUILD number, every rig/ and tex/ download carries ?v=BUILD (a new release can't reuse old models), and at start and whenever the tab comes back the page checks version.json (never cached); if a newer release is out it reloads itself (at start) or offers a reload (mid-game) */
-const BUILD='181'; const UI_PREVIEW=false;
+const BUILD='182'; const UI_PREVIEW=false;
 (function w(){if(window.THREE&&THREE.DefaultLoadingManager)THREE.DefaultLoadingManager.setURLModifier(u=>/^(rig|tex)\//.test(u)&&!/[?]v=/.test(u)?u+'?v='+BUILD:u);else setTimeout(w,30)})();
 function verCheck(boot){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;if(boot||!(window.V3&&V3.on)){location.replace(location.pathname+'?v='+j.v+location.hash);return}if(typeof toast==='function')toast('A new version of the village is out: reload the page to get it')}).catch(()=>{})}
 verCheck(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck(false)});
@@ -17221,9 +17221,12 @@ function crowdWarmAt(r){const on=!!(S3.sea&&(S3.sea.smoke||S3.sea.snow))&&r.m.vi
 /* v178: the townspeople walking and chatting nearest you become real people (the sellers' Rocketbox winter looks, so no extra download); the old figure stays the hidden anchor that the town moves, and farther away it is shown as before */
 const TOWNRIG={n:14,on:new Set(),pool:{}};
 function crowdG(v){const g=VEND.g[v];if(g&&!Array.isArray(g))return g;if(!g){VEND.g[v]=[];rigLibs();new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('rig/rb'+v+'.glb',G=>{rbInPlace(G.animations);const L=VEND.g[v];VEND.g[v]=G;for(const q of L)vendMk(q,G)},undefined,e=>console.error('crowd rig',e))}return null}
+/* v182: children are real children (Rocketbox Female_Child_01/02, Male_Child_01; Male_Child_02 wears shorts and sandals, so summer only; Female_Child_01's T-shirt not in winter), scaled from their own height to the old figure's */
+const KIDH=1.78/1.42;
+function crowdKid(p){const c=S3.sea||{},L=['k_cf2','k_cm1'].concat(c.season==='winter'||c.snow?[]:['k_cf1'],c.season==='summer'?['k_cm2']:[]);return L[crowdIx(p)%L.length]}
 /* v181: riverboat passengers (TOUR.crowd) are not in PEOPLE, so they get a stable index of their own */
 function crowdIx(p){const i=PEOPLE.indexOf(p);return i>=0?i:p.ix??(p.ix=PEOPLE.length+TOUR.crowd.indexOf(p))}
-function crowdOn(p){const v=crowdLook(VEND.v[(crowdIx(p)*7)%VEND.v.length]),g=crowdG(v);if(!g)return;let r=(TOWNRIG.pool[v]||(TOWNRIG.pool[v]=[])).pop();
+function crowdOn(p){const v=p.k&&p.k<.85?crowdKid(p):crowdLook(VEND.v[(crowdIx(p)*7)%VEND.v.length]),g=crowdG(v);if(!g)return;let r=(TOWNRIG.pool[v]||(TOWNRIG.pool[v]=[])).pop();
   if(!r){const m=SkeletonUtils.clone(g.scene);m.traverse(o=>{if(o.isMesh)rbMat(o)});m.scale.setScalar(v[0]==='m'?1:1.047);const mx=new THREE.AnimationMixer(m),A={};for(const c of g.animations)A[c.name]=mx.clipAction(c);S3.scene.add(m);r={v,m,mx,A}}
   if(!r.hat)crowdWarm(r,crowdIx(p));r.cur=null;r.m.visible=true;p.cr=r;p.cvis=p.g.children.map(c=>c.visible);TOWNRIG.on.add(p)}
 /* v180: the sellers' jackets only when it's cool; in spring and summer the same people wear their own shirts and lighter tops */
@@ -17288,9 +17291,8 @@ function gearSkate(G,len,a){const M=GEAR.boot||(GEAR.boot=new THREE.MeshStandard
   const bl=new THREE.Mesh(new THREE.BoxGeometry(.006,.04,L+.06),B);bl.position.set(0,-a-.01,L/2-.06);G.add(bl);for(const z of[-.03,L-.12]){const st=new THREE.Mesh(new THREE.BoxGeometry(.012,.04,.02),B);st.position.set(0,-a+.015,z);G.add(st)}}
 gearSkate.flat=1;
 function crowdGear(r){r.m.updateMatrixWorld(true);r.sk=[];for(const s of['L','R']){const a=gearAt(r.m,'Bip01_'+s+'_Foot','Bip01_'+s+'_Toe0',gearSkate);if(a)r.sk.push(a)}}
-{const on=crowdOn;crowdOn=function(p){on.apply(this,arguments);const r=p.cr;if(!r)return;if(!r.sk)crowdGear(r);r.kid=p.k&&p.k<.85?p.k:0;r.skate=(S3.skaters||[]).includes(p);r.m.scale.setScalar((r.v[0]==='m'?1:1.047)*(r.kid?r.kid*1.08:1));for(const o of r.sk)o.visible=r.skate;r.A0=r.A0||r.A;r.A=r.skate?Object.assign({},r.A0,{Walk:null}):r.A0}}
+{const on=crowdOn;crowdOn=function(p){on.apply(this,arguments);const r=p.cr;if(!r)return;if(!r.sk)crowdGear(r);r.kid=p.k&&p.k<.85?p.k:0;r.skate=(S3.skaters||[]).includes(p);r.m.scale.setScalar(r.kid?r.kid*KIDH:r.v[0]==='m'?1:1.047);for(const o of r.sk)o.visible=r.skate;r.A0=r.A0||r.A;r.A=r.skate?Object.assign({},r.A0,{Walk:null}):r.A0}}
 crowdOk=function(p){return p.g&&!p.stall&&!p.santa&&p.g.parent&&p.g.parent.visible&&p.g.visible};
-{const wa=crowdWarmAt;crowdWarmAt=function(r){wa.apply(this,arguments);if(r.hb)r.hb.scale.setScalar(r.kid?1.2:1);}}
 /* v181: skaters glide instead of striding: standing pose, a forward lean and a slow side-to-side push */
 {const wa=crowdWarmAt;crowdWarmAt=function(r){if(r.skate){const t=performance.now()/1000+r.m.id;r.m.rotateX(.14);r.m.rotateZ(Math.sin(t*1.9)*.06)}wa.apply(this,arguments)}}
 /* v180 winter gear outside: a wooden sled (Sketchfab CC-BY) on the porch and a pair of skis leaning on the wall, at the chalets and the Birchwood Lane / Lakeshore Lane houses, from first snow to the end of winter */
