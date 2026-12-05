@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <script>/* v152: no more hard refresh. GitHub Pages serves every file with a 10-minute browser cache and can't set headers, so: each release has a BUILD number, every rig/ and tex/ download carries ?v=BUILD (a new release can't reuse old models), and at start and whenever the tab comes back the page checks version.json (never cached); if a newer release is out it reloads itself (at start) or offers a reload (mid-game) */
-const BUILD='179'; const UI_PREVIEW=false;
+const BUILD='180'; const UI_PREVIEW=false;
 (function w(){if(window.THREE&&THREE.DefaultLoadingManager)THREE.DefaultLoadingManager.setURLModifier(u=>/^(rig|tex)\//.test(u)&&!/[?]v=/.test(u)?u+'?v='+BUILD:u);else setTimeout(w,30)})();
 function verCheck(boot){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;if(boot||!(window.V3&&V3.on)){location.replace(location.pathname+'?v='+j.v+location.hash);return}if(typeof toast==='function')toast('A new version of the village is out: reload the page to get it')}).catch(()=>{})}
 verCheck(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck(false)});
@@ -17055,8 +17055,9 @@ function campChalet(i,cx,cz){const g=new THREE.Group();g.position.set(cx,0,cz);X
   /* porch: railing, two chairs, a lantern */
   for(const w of[-5.8,-2.5,2.5,5.8])B(dark,-6.2,.55,w,.1,.9,.1);B(dark,-6.2,1.0,-4.15,.08,.08,3.4);B(dark,-6.2,1.0,4.15,.08,.08,3.4);B(warm,-4.75,2.3,-1.3,.18,.26,.18);
   for(const w of[-4.6,4.6]){propPut('Rockingchair_01',g,[-5.35,0,w],-Math.PI/2,[.7,null,null],propOld(g,()=>{B(xrMat('#8a5a34'),-5.4,.45,w,.6,.08,.6);B(xrMat('#8a5a34'),-5.1,.75,w,.08,.6,.6)}));campAct('porch'+i+w,cx-5.6,cz+w,'🪑 Sit on the porch',()=>campSit(cx-5.4,cz+w,-Math.PI/2,.5))}
+  if(winterGear())winterPorch(g,[-5.7,0,-2],Math.PI/2,[-4.85,0,2],-Math.PI/2);
   /* kitchen along the back wall: counter, stove with burners, fridge, shelf */
-  B(xrMat('#6f4c32'),3.95,.47,-4,.8,.94,3.4);B(xrMat('#d8d0c0'),3.95,.96,-4,.86,.06,3.5);B(xrMat('#26282a'),3.95,.99,-4.6,.7,.02,.9);for(const d of[-.2,.2])for(const e of[-.2,.2])B(xrMat('#555'),3.8+d,1.01,-4.6+e,.18,.01,.18);B(white,4.05,1.0,-5.55,.8,2,.8);B(dark,4.2,1.9,-3.4,.3,.05,1.6);
+  campFront(B(xrMat('#6f4c32'),3.95,.47,-4,.8,.94,3.4),'cab');B(xrMat('#d8d0c0'),3.95,.96,-4,.86,.06,3.5);B(xrMat('#26282a'),3.95,.99,-4.6,.7,.02,.9);for(const d of[-.2,.2])for(const e of[-.2,.2])B(xrMat('#555'),3.8+d,1.01,-4.6+e,.18,.01,.18);campFront(B(white,4.05,1.0,-5.55,.8,2,.8),'fridge');B(dark,4.2,1.9,-3.4,.3,.05,1.6);
   for(let k=0;k<4;k++)B(xrMat(['#b3121c','#e8c66e','#2e5a3a','#efe8da'][k]),4.2,2.02,-4+k*.3,.18,.18,.12);
   const pot=xrMesh(new THREE.CylinderGeometry(.18,.16,.2,12),xrMat('#2a2a2a'),[3.85,1.1,-4.4],null,g);
   campAct('cook'+i,cx+3,cz-4.2,'🍳 Cook dinner for everyone',()=>campCook(i),1.4);
@@ -17071,7 +17072,7 @@ function campChalet(i,cx,cz){const g=new THREE.Group();g.position.set(cx,0,cz);X
   const quilt=xrMat(i?'#2f5a7a':'#8f2a2a'),sheet=xrMat('#f2efe8');
   propPut('GothicBed_01',g,[3.3,0,1.2],-Math.PI/2,[1.75,null,2.3],propOld(g,()=>{B(tw,3.35,.25,1.2,2.2,.3,1.7);B(sheet,3.35,.47,1.2,2.1,.16,1.6);B(quilt,3.05,.57,1.2,1.5,.05,1.64);B(tw,4.42,.75,1.2,.12,1.1,1.7);for(const w of[.8,1.6])B(white,4.0,.62,w,.4,.12,.6)}));propPut('painted_wooden_cabinet',g,[4.15,0,-1.2],-Math.PI/2,[1.0,null,null]);
   campAct('bed'+i,cx+2.2,cz-.1,'🛏️ Lie on the bed',()=>campLie(cx+4.05,cz+1.2,-1,0,.55,[cx+2.2,cz-.1],true,'🛏️ You stretch out on the big bed · walk to get up'),1.3);
-  for(const y of[0,1.1]){B(tw,3.4,.3+y,5.1,2.1,.12,1.05);B(sheet,3.4,.42+y,5.1,2,.12,.95);B(xrMat(i?'#6a8a3a':'#c9a24a'),3.1,.5+y,5.1,1.4,.05,.98);B(white,4.15,.52+y,5.1,.35,.1,.6)}
+  for(const y of[0,1.1]){B(tw,3.4,.3+y,5.1,2.1,.12,1.05);B(sheet,3.4,.42+y,5.1,2,.12,.95);B(campPlaid(i?'#3d5a2a':'#8f2a2a'),3.1,.5+y,5.1,1.4,.05,.98);B(white,4.15,.52+y,5.1,.35,.1,.6)}
   for(const u of[2.4,4.4])for(const w of[4.6,5.6])B(tw,u,1.0,w,.08,2,.08);for(let k=0;k<5;k++)B(tw,2.35,.25+k*.33,4.55,.06,.04,.5);B(tw,2.35,1.0,4.3,.06,2,.05);B(tw,2.35,1.0,4.8,.06,2,.05);
   campAct('bunkLo'+i,cx+1.9,cz+4.2,'🛏️ Lie on the bottom bunk',()=>campLie(cx+4.1,cz+5.1,-1,0,.45,[cx+1.9,cz+4.2],true,'🛏️ Snug in the bottom bunk · walk to get up'),1);
   campAct('bunkHi'+i,cx+2.1,cz+3.7,'🪜 Climb to the top bunk',()=>campLie(cx+4.1,cz+5.1,-1,0,1.55,[cx+1.9,cz+4.2],true,'🪜 Up the ladder to the top bunk · walk to climb down'),1);
@@ -17098,7 +17099,7 @@ function campBuild(){if(CAMP.built||!XR.built)return;CAMP.built=true;const S=S3,
     for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i;I.push(a,a+nx+1,a+1,a+1,a+nx+1,a+nx+2)}const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));hg.setAttribute('color',new THREE.Float32BufferAttribute(C,3));hg.setAttribute('uv',new THREE.Float32BufferAttribute(P.flatMap((v,i)=>i%3===0?[v/4,P[i+2]/4]:[]),2));hg.setIndex(I);hg.computeVertexNormals();xrMesh(hg,new THREE.MeshLambertMaterial({vertexColors:true,map:snow?null:plTexs().gra}));
     XR.walls.push([1327,1352,218.5,236]);
     /* the old square rock blocks beside the falls are now inside the hill */for(const o of XR.g.children)if(o.isMesh&&o.geometry===S3.boxG&&Math.abs(o.position.z-221)<.01&&Math.abs(o.scale.y-8.5)<.01)o.visible=false;
-    if(trees){const tm=new THREE.InstancedMesh(trees.geometry,trees.material,14),d=new THREE.Object3D();let n=0;for(let k=0;k<60&&n<14;k++){const x=rnd(1324,1356),z=rnd(220,236);if(Math.abs(x-1339)<4&&z<226)continue;const y=campHill(x,z);if(y<2)continue;const h=rnd(12,20);d.position.set(x,y-.3,z);d.scale.set(h*.4,h,h*.4);d.rotation.y=rnd(0,3);d.updateMatrix();tm.setMatrixAt(n++,d.matrix)}tm.count=n;XR.g.add(tm)}
+    if(trees){const tm=new THREE.InstancedMesh(trees.geometry,trees.material,14),d=new THREE.Object3D();let n=0;for(let k=0;k<60&&n<14;k++){const x=rnd(1324,1356),z=rnd(220,236);if(Math.abs(x-1339)<4&&z<226)continue;const y=campHill(x,z);if(y<2)continue;const h=rnd(12,20);d.position.set(x,y-.3,z);d.scale.set(h*.4,h,h*.4);d.rotation.y=rnd(0,3);d.updateMatrix();firTint(tm,n);tm.setMatrixAt(n++,d.matrix)}tm.count=n;XR.g.add(tm);/* v180: like the forest firs: own shades, a trunk, snow in winter */if(XR.treeStems){const st=new THREE.InstancedMesh(XR.treeStems.geometry,XR.treeStems.material,n);st.instanceMatrix=tm.instanceMatrix;st.count=n;XR.g.add(st)}if(S3.sea.snow)XR.g.add(firSnow(tm,.004))}
     for(let k=0;k<18;k++){const x=1323+k*1.9,z=218.6+rnd(0,1.2),r=xrMesh(new THREE.DodecahedronGeometry(1,0),stone,[x,campHill(x,z+1)+.2,z+.6],[rnd(.6,1.2),rnd(.4,.8),rnd(.6,1.1)]);r.rotation.y=k}
     const top=[];for(let z=232;z>=218.5;z-=1.5)top.push([1339+.8*Math.sin(z),z]);const tw=xrPath(top,1.4,new THREE.MeshStandardMaterial({color:'#4a8288',roughness:.1,metalness:.3}));const tp=tw.geometry.attributes.position;for(let k=0;k<tp.count;k++)tp.setY(k,campHill(tp.getX(k),tp.getZ(k))+.08);tw.geometry.computeVertexNormals()}
   /* the outflow creek: from the plunge pool round the foot of the hill to the lake, with a footbridge */
@@ -17165,6 +17166,14 @@ function campBuild(){if(CAMP.built||!XR.built)return;CAMP.built=true;const S=S3,
   const A=CAMP.anim;if(A&&A.k==='slide'){if(!po||!po.camp||!po.camp.slide){CAMP.anim=null}else{const u=Math.min(1,(V3T-A.t0)/1.3),k=meAv().k||1;po.ax=A.x0+(A.x1-A.x0)*u;po.ay=1.86-1.6*u-.9*k+.04;po.cx=po.ax;if(u>=1){CAMP.anim=null;V3.pose=null;V3.pos.set(A.x1-.8,0,A.z);V3.near=undefined;v3Msg('🛝 Wheee! · again?',1800)}}}}}
 {const b=xrBuild;xrBuild=function(){const had=XR.built,r=b.apply(this,arguments);if(!had&&XR.built)try{campBuild()}catch(e){console.error('camp',e)}return r}}
 {const on=mpOn;mpOn=function(ev,p){if(ev==='camp'&&p&&p.id!==(typeof LB!=='undefined'&&LB.id)){if(!CAMP.built)return;const i=p.c===1?1:0;if(p.op==='dinner')campServe(i,false);else if(p.op==='clear'){CAMP.dinner.delete(i);for(const q of CAMP.plates[i]||[])q.visible=false}return}return on.apply(this,arguments)}}
+/* v180: the kitchen's room-facing side (-x) gets painted doors, drawers and knobs, the fridge a freezer door and handles; the bunks wool plaid blankets */
+function campFront(o,k){const c=cvs(k==='cab'?512:128,k==='cab'?142:320),q=c.getContext('2d'),W=c.width,H=c.height;
+  if(k==='cab'){q.fillStyle='#6f4c32';q.fillRect(0,0,W,H);const pan=(x,y,w,h)=>{q.fillStyle='rgba(0,0,0,.28)';q.fillRect(x,y,w,h);q.fillStyle='#7a553a';q.fillRect(x+2,y+2,w-4,h-4);q.strokeStyle='rgba(0,0,0,.25)';q.lineWidth=2;q.strokeRect(x+10,y+10,w-20,h-20)};
+    for(let n=0;n<4;n++){const x=6+n*126;pan(x,6,120,30);pan(x,42,120,94);q.fillStyle='#c9a24a';q.beginPath();q.arc(x+60,21,3.5,0,6.3);q.arc(x+(n%2?14:106),60,3.5,0,6.3);q.fill()}}
+  else{const g=q.createLinearGradient(0,0,W,0);g.addColorStop(0,'#e9e7e2');g.addColorStop(1,'#d6d3cc');q.fillStyle=g;q.fillRect(0,0,W,H);q.fillStyle='rgba(0,0,0,.35)';q.fillRect(0,96,W,3);q.fillStyle='#9a9ea4';q.fillRect(W-18,30,6,56);q.fillRect(W-18,112,6,120)}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=o.material,f=new THREE.MeshLambertMaterial({map:t});o.material=[m,f,m,m,m,m];return o}
+function campPlaid(col){const c=cvs(64,64),q=c.getContext('2d');q.fillStyle=col;q.fillRect(0,0,64,64);q.fillStyle='rgba(20,20,24,.45)';for(const v of[8,40]){q.fillRect(v,0,10,64);q.fillRect(0,v,64,10)}q.fillStyle='rgba(240,230,200,.5)';for(const v of[28]){q.fillRect(v,0,2,64);q.fillRect(0,v,64,2)}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(4,3);return new THREE.MeshLambertMaterial({map:t})}
 
 /* v178: real furniture, rocks and cliff (Poly Haven, CC0: props/*.glb, tex/cliff*.jpg). Each model replaces a box stand-in only once it has loaded, so a failed download leaves the old look. */
 const PROPS={c:{}};
@@ -17202,9 +17211,11 @@ function crowdWarmAt(r){const on=!!(S3.sea&&(S3.sea.smoke||S3.sea.snow))&&r.m.vi
 /* v178: the townspeople walking and chatting nearest you become real people (the sellers' Rocketbox winter looks, so no extra download); the old figure stays the hidden anchor that the town moves, and farther away it is shown as before */
 const TOWNRIG={n:14,on:new Set(),pool:{}};
 function crowdG(v){const g=VEND.g[v];if(g&&!Array.isArray(g))return g;if(!g){VEND.g[v]=[];rigLibs();new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('rig/rb'+v+'.glb',G=>{rbInPlace(G.animations);const L=VEND.g[v];VEND.g[v]=G;for(const q of L)vendMk(q,G)},undefined,e=>console.error('crowd rig',e))}return null}
-function crowdOn(p){const v=VEND.v[(PEOPLE.indexOf(p)*7)%VEND.v.length],g=crowdG(v);if(!g)return;let r=(TOWNRIG.pool[v]||(TOWNRIG.pool[v]=[])).pop();
+function crowdOn(p){const v=crowdLook(VEND.v[(PEOPLE.indexOf(p)*7)%VEND.v.length]),g=crowdG(v);if(!g)return;let r=(TOWNRIG.pool[v]||(TOWNRIG.pool[v]=[])).pop();
   if(!r){const m=SkeletonUtils.clone(g.scene);m.traverse(o=>{if(o.isMesh)rbMat(o)});m.scale.setScalar(v[0]==='m'?1:1.047);const mx=new THREE.AnimationMixer(m),A={};for(const c of g.animations)A[c.name]=mx.clipAction(c);S3.scene.add(m);r={v,m,mx,A}}
   if(!r.hat)crowdWarm(r,PEOPLE.indexOf(p));r.cur=null;r.m.visible=true;p.cr=r;p.cvis=p.g.children.map(c=>c.visible);TOWNRIG.on.add(p)}
+/* v180: the sellers' jackets only when it's cool; in spring and summer the same people wear their own shirts and lighter tops */
+function crowdLook(v){const c=S3.sea||{};return c.season==='summer'||c.season==='spring'&&!c.smoke?v.replace('_leather','_own').replace(/_c$/,''):v}
 function crowdOff(p){const r=p.cr;if(r){r.m.visible=false;if(r.hat)r.hat.visible=r.scarf.visible=false;TOWNRIG.pool[r.v].push(r)}(p.cvis||[]).forEach((v,i)=>{if(p.g.children[i])p.g.children[i].visible=v});p.cr=null;TOWNRIG.on.delete(p)}
 function crowdOk(p){return p.g&&!p.stall&&!p.santa&&!(p.k&&p.k<.85)&&!(S3.skaters||[]).includes(p)&&p.g.parent&&p.g.parent.visible&&p.g.visible}
 function crowdRig(dt){if(!S3||!S3.cam)return;const P=S3.cam.position,W=new THREE.Vector3(),cand=[];
@@ -17242,4 +17253,33 @@ function horseTick(dt){if(!dt)return;const W=new THREE.Vector3();for(const H of 
   propLoad('boat_cruiser').then(s=>{if(!s)return;const m=s.clone(),K=propFit(m,[L*1.1,null,L*.33]);m.position.y-=.15*K[1];/* model keel to waterline */const w=new THREE.Group();w.rotation.y=Math.PI;/* model bow is -x */w.add(m);g.add(w);for(const q of old)q.visible=false});return g}}
 /* the cruiser has its own seats: the box benches go, the seat spots stay */
 {const dw=dgWrap;dgWrap=function(hull,L){const m=dw.apply(this,arguments),bx=m.B.children.filter(q=>q.isMesh&&q.geometry===S3.boxG);propLoad('boat_cruiser').then(s=>{if(s)for(const q of bx)q.visible=false});return m}}
+/* v180: Mt. Hood rendered from real elevation data (AWS Terrain Tiles / USGS, workspace/v180-review/hood.py) replaces the painted one; it is lit by the time of day */
+function hoodSwap(){const S=S3;S.hood={};const m=S.sky&&S.sky.children.find(o=>o.isMesh&&o.geometry.parameters&&o.geometry.parameters.width===600&&o.geometry.parameters.height===217);if(!m)return;
+  new THREE.TextureLoader().load('tex/hood.webp?v='+BUILD,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;m.material.map=t;m.material.opacity=1;m.material.needsUpdate=true;S.hood.m=m})}
+{const su=seaUpd3;seaUpd3=function(){const r=su.apply(this,arguments);try{const S=S3;if(S&&S.sky){if(!S.hood)hoodSwap();const c=S.seaNow,m=S.hood.m;if(m&&c){const oc=seaCloud(c);m.material.color.set('#2e3850').lerp(new THREE.Color('#f4f6fa'),c.day).lerp(new THREE.Color('#9aa4b4'),oc*.5);m.material.opacity=1-oc*.55}}}catch(e){console.error('hood',e)}return r}}
+/* v180: house windows by day showed flat navy. Real glass shows the sky reflected at the top, a dim room below and curtains at the sides; it is lit like the walls, and the night glow (emissive) is unchanged */
+function winDay(lit){const c=cvs(128,128),g=c.getContext('2d'),r=g.createLinearGradient(0,0,0,128);r.addColorStop(0,'#b4c4d6');r.addColorStop(.45,'#76879a');r.addColorStop(.6,'#3a3e44');r.addColorStop(1,'#25262a');g.fillStyle=r;g.fillRect(0,0,128,128);
+  if(lit){g.fillStyle='rgba(70,52,40,.6)';g.fillRect(70,84,44,44);g.fillStyle='rgba(200,170,120,.35)';g.fillRect(14,70,30,6)}
+  for(const x0 of[0,106]){const cg=g.createLinearGradient(x0,0,x0+22,0);cg.addColorStop(0,lit?'#d9cdb8':'#c8ccd0');cg.addColorStop(.5,lit?'#b8a990':'#a4a9ae');cg.addColorStop(1,lit?'#d4c6ae':'#c0c4c8');g.globalAlpha=.75;g.fillStyle=cg;g.fillRect(x0,0,22,128);g.globalAlpha=1;for(let i=0;i<5;i++){g.fillStyle='rgba(0,0,0,.08)';g.fillRect(x0+i*4.4+2,0,1.2,128)}}
+  g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.moveTo(20,0);g.lineTo(52,0);g.lineTo(0,60);g.lineTo(0,24);g.fill();
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+{const pm=plMat;plMat=function(k,f){const had=PL.M&&PL.M[k],m=pm.apply(this,arguments);if(!had&&m&&(k==='glass'||k==='glassD')&&m.color){m.map=winDay(k==='glass');m.color.set('#ffffff')}return m}}
+/* v180: skaters and children join the real townspeople. Skaters get white leather skates with steel blades and glide (slow stride); children are a scaled-down person with a child's larger head. */
+function gearAt(m,bn,tn,build){const b=m.getObjectByName(bn),t=m.getObjectByName(tn);if(!b||!t)return null;const p=b.getWorldPosition(new THREE.Vector3()),q=t.getWorldPosition(new THREE.Vector3()),G=new THREE.Group(),z=q.clone().sub(p),len=z.length();
+  const zh=build.flat?new THREE.Vector3(z.x,0,z.z).normalize():z.clone().normalize(),x=new THREE.Vector3(0,1,0).cross(zh).normalize(),y=zh.clone().cross(x);G.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,zh));G.position.copy(p);m.add(G);m.updateMatrixWorld(true);build(G,len,p.y-m.position.y);b.attach(G);return G}
+const GEAR={};
+function gearSkate(G,len,a){const M=GEAR.boot||(GEAR.boot=new THREE.MeshStandardMaterial({color:'#efeae0',roughness:.55})),B=GEAR.blade||(GEAR.blade=new THREE.MeshStandardMaterial({color:'#d8dde4',metalness:.9,roughness:.2})),L=len+.1;
+  const bo=new THREE.Mesh(new THREE.CapsuleGeometry(.055,L-.1,4,10),M);bo.rotation.x=Math.PI/2;bo.scale.set(1,1,.9);bo.position.set(0,-a+.06,L/2-.07);G.add(bo);
+  const sh=new THREE.Mesh(new THREE.CylinderGeometry(.06,.065,a+.08,12),M);sh.position.set(0,-a/2+.1,-.01);G.add(sh);
+  const bl=new THREE.Mesh(new THREE.BoxGeometry(.006,.04,L+.06),B);bl.position.set(0,-a-.01,L/2-.06);G.add(bl);for(const z of[-.03,L-.12]){const st=new THREE.Mesh(new THREE.BoxGeometry(.012,.04,.02),B);st.position.set(0,-a+.015,z);G.add(st)}}
+gearSkate.flat=1;
+function crowdGear(r){r.m.updateMatrixWorld(true);r.sk=[];for(const s of['L','R']){const a=gearAt(r.m,'Bip01_'+s+'_Foot','Bip01_'+s+'_Toe0',gearSkate);if(a)r.sk.push(a)}}
+{const on=crowdOn;crowdOn=function(p){on.apply(this,arguments);const r=p.cr;if(!r)return;if(!r.sk)crowdGear(r);r.kid=p.k&&p.k<.85?p.k:0;r.skate=(S3.skaters||[]).includes(p);r.m.scale.setScalar((r.v[0]==='m'?1:1.047)*(r.kid?r.kid*1.08:1));for(const o of r.sk)o.visible=r.skate}}
+crowdOk=function(p){return p.g&&!p.stall&&!p.santa&&p.g.parent&&p.g.parent.visible&&p.g.visible};
+{const wa=crowdWarmAt;crowdWarmAt=function(r){wa.apply(this,arguments);if(r.hb)r.hb.scale.setScalar(r.kid?1.2:1);if(r.skate&&r.cur&&r.cur===r.A.Walk)r.cur.timeScale=.55}}
+/* v180 winter gear outside: a wooden sled (Sketchfab CC-BY) on the porch and a pair of skis leaning on the wall, at the chalets and the Birchwood Lane / Lakeshore Lane houses, from first snow to the end of winter */
+function winterGear(){const c=S3.sea||{};return c.season==='winter'||!!c.snow}
+/* sled at sp turned sr; skis at kp turned kr, top leaning towards the wall (their local -z) */
+function winterPorch(g,sp,sr,kp,kr){propPut('sled',g,sp,sr,[.95,null,null]);propPut('skis',g,kp,kr,[null,1.75,null]).rotateX(-.13)}
+{const sh=srHouse;srHouse=function(d){const g=sh.apply(this,arguments);try{if(winterGear())winterPorch(g,[3.6,.45,6.3],.15,[5.2,.45,5.25],0)}catch(e){console.error('winter porch',e)}return g}}
 </script></body></html>

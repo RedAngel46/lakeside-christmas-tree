@@ -3,3 +3,4 @@ grass=leafy_grass, asphalt=clean_asphalt, plaster=plastered_wall, flag=stone_til
 boards=plank_flooring_04, lap=weathered_plank_siding, bat=white_planks_clean,
 roof=bitumen, bark=bark_brown_02, deck=worn_planks
 cliff=cliff_side (v178)
+hood.webp = Mt. Hood rendered by us from AWS Terrain Tiles (terrarium; USGS 3DEP/NED public-domain elevation data) (v180)

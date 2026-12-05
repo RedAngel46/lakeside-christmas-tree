@@ -7,3 +7,5 @@ car_fairsw84 = "Fairheaven SW '84 - Low poly model" by Daniel Zhabotinsky, https
 car_fairlt80 = "Fairheaven LT '80 - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/fairheaven-lt-80-low-poly-model-e2678da920cc4be68dbc193727919ffb (paint recoloured, glass lightened)
 car_sialia68 = "Sialia SW '68 - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/sialia-sw-68-low-poly-model-eea2291a90f04a4b860c9e74be14f2d6 (paint recoloured, glass lightened)
 boat_cruiser = "Yatch I (second edition)" by dannzjs, https://sketchfab.com/3d-models/yatch-i-second-edition-b826e1c52d604c599b893967bed8a254 (scaled to each boat's length)
+sled = "Wooden Sled" by Julia Lemke, https://sketchfab.com/3d-models/d6e1788fac4145cea6c80a08f30958d1 (snow base removed) (v180)
+skis = "Skis" by sara3dbear, https://sketchfab.com/3d-models/87ec548477a948fe94d11f6f2eb4319d (v180)
