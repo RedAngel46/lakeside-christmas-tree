@@ -1,2 +1,9 @@
 Models from Poly Haven (https://polyhaven.com), CC0 licence, packed with gltf-transform (meshopt, WebP):
 ArmChair_01, GothicBed_01, Rockingchair_01, Sofa_01, painted_wooden_cabinet, painted_wooden_chair_01, painted_wooden_table, stone_fire_pit, wooden_picnic_table, rocks=rock_moss_set_01 (rock01)
+
+Models from Sketchfab, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut to the clips used and packed with gltf-transform (meshopt, WebP, simplified):
+horse = "Horse" by Henry S (henry_7), https://sketchfab.com/3d-models/horse-a6f860e43e364619bccb174a1ac7d0c9 (clips Idle, Walk, Gallop)
+car_fairsw84 = "Fairheaven SW '84 - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/fairheaven-sw-84-low-poly-model-aa0becb6e854422596cac6b21bf79787 (paint recoloured, glass lightened)
+car_fairlt80 = "Fairheaven LT '80 - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/fairheaven-lt-80-low-poly-model-e2678da920cc4be68dbc193727919ffb (paint recoloured, glass lightened)
+car_sialia68 = "Sialia SW '68 - Low poly model" by Daniel Zhabotinsky, https://sketchfab.com/3d-models/sialia-sw-68-low-poly-model-eea2291a90f04a4b860c9e74be14f2d6 (paint recoloured, glass lightened)
+boat_cruiser = "Yatch I (second edition)" by dannzjs, https://sketchfab.com/3d-models/yatch-i-second-edition-b826e1c52d604c599b893967bed8a254 (scaled to each boat's length)
