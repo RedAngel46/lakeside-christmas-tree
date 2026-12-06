@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <script>/* v152: no more hard refresh. GitHub Pages serves every file with a 10-minute browser cache and can't set headers, so: each release has a BUILD number, every rig/ and tex/ download carries ?v=BUILD (a new release can't reuse old models), and at start and whenever the tab comes back the page checks version.json (never cached); if a newer release is out it reloads itself (at start) or offers a reload (mid-game) */
-const BUILD='185'; const UI_PREVIEW=false;
+const BUILD='186'; const UI_PREVIEW=false;
 (function w(){if(window.THREE&&THREE.DefaultLoadingManager)THREE.DefaultLoadingManager.setURLModifier(u=>/^(rig|tex)\//.test(u)&&!/[?]v=/.test(u)?u+'?v='+BUILD:u);else setTimeout(w,30)})();
 function verCheck(boot){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;if(boot||!(window.V3&&V3.on)){location.replace(location.pathname+'?v='+j.v+location.hash);return}if(typeof toast==='function')toast('A new version of the village is out: reload the page to get it')}).catch(()=>{})}
 verCheck(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck(false)});
